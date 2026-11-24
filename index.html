@@ -1,33 +1,370 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riego 4G · Prueba</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef4f1;font-family:Arial,sans-serif;color:#123a30;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:9vh 16px}.panel{background:white;border-radius:18px;box-shadow:0 12px 35px #123a301a;padding:28px 24px;width:min(440px,100%)}h1{font-size:23px;margin:10px 0 20px}p{font-size:14px;line-height:1.5}button{width:100%;padding:15px;background:#147e58;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer;margin:14px 0}button:disabled{opacity:.5;cursor:not-allowed}.log{font-family:monospace;background:#edf3ef;padding:12px;border-radius:8px;overflow-wrap:anywhere;font-size:12px}.note{color:#61766f;font-size:12px;margin-top:18px}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#eef4f1;
+  font-family:Arial,sans-serif;
+  color:#123a30;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  padding:6vh 16px;
+}
+
+.panel{
+  background:white;
+  border-radius:18px;
+  box-shadow:0 12px 35px #123a301a;
+  padding:28px 24px;
+  width:min(440px,100%);
+}
+
+h1{
+  font-size:23px;
+  margin:10px 0 20px;
+}
+
+p{
+  font-size:14px;
+  line-height:1.5;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  background:#147e58;
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 0;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.log{
+  font-family:monospace;
+  background:#edf3ef;
+  padding:12px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  margin-top:15px;
+}
+
+.note{
+  color:#61766f;
+  font-size:12px;
+  margin-top:18px;
+}
+
+.ok{color:#147e58}
+.espera{color:#c88719}
+.error{color:#c0392b}
+
 </style>
 </head>
-<body><main class="panel"><h1>🌱 Riego 4G · Prueba</h1><p>Estado: <strong id="estado">Conectando…</strong></p><button id="enviar" disabled>Enviar prueba a LILYGO</button>
-<button id="abrir" disabled>ABRIR</button>
-<button id="cerrar" disabled>CERRAR</button>
-<button id="consultar" disabled>ESTADO</button><p>Envía solamente el texto <b>PRUEBA</b>. No activa electroválvulas.</p><div id="log" class="log">Iniciando conexión MQTT…</div><p class="note">Servidor público de pruebas. No utilizar para controlar válvulas reales.</p></main>
-<script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
-<script>
-const estado=document.getElementById('estado'), boton=document.getElementById('enviar'), log=document.getElementById('log');
-const topic='riego/lilygo/prueba';
-function mostrar(s){log.textContent=new Date().toLocaleTimeString('es-ES')+' · '+s;}
-if(typeof mqtt==='undefined'){estado.textContent='No se pudo cargar la librería';mostrar('Comprueba la conexión a Internet del ordenador.');}
-else {
-const cliente=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'riego_web_'+Math.random().toString(16).slice(2),reconnectPeriod:3000,connectTimeout:12000,clean:true});
-cliente.on('connect',()=>{estado.textContent='Conectado al servidor';boton.disabled=false;['abrir','cerrar','consultar'].forEach(id=>document.getElementById(id).disabled=false);mostrar('Conectado. Ya puedes enviar la prueba.');});
-cliente.on('reconnect',()=>{estado.textContent='Reconectando…';boton.disabled=true;});
-cliente.on('offline',()=>{estado.textContent='Sin conexión';boton.disabled=true;});
-cliente.on('close',()=>{estado.textContent='Desconectado';boton.disabled=true;});
-cliente.on('error',e=>{mostrar('Error MQTT: '+e.message);});
-boton.addEventListener('click',()=>{if(!cliente.connected)return;cliente.publish(topic,'PRUEBA',{qos:0,retain:false},err=>mostrar(err?'Error al enviar: '+err.message:'Mensaje PRUEBA enviado al servidor MQTT (no confirma recepción en LILYGO).'));});
 
-document.getElementById('abrir').addEventListener('click',()=>{cliente.publish(topic,'ABRIR');mostrar('Orden enviada: ABRIR');});
-document.getElementById('cerrar').addEventListener('click',()=>{cliente.publish(topic,'CERRAR');mostrar('Orden enviada: CERRAR');});
-document.getElementById('consultar').addEventListener('click',()=>{cliente.publish(topic,'ESTADO');mostrar('Orden enviada: ESTADO');});
+<body>
+
+<main class="panel">
+
+<h1>🌱 Riego 4G · Prueba</h1>
+
+<p>
+Servidor MQTT:
+<strong id="estado" class="espera">
+Conectando…
+</strong>
+</p>
+
+<p>
+LILYGO 4G:
+<strong id="lilygo" class="espera">
+Sin comprobar
+</strong>
+</p>
+
+<button id="enviar" disabled>
+Enviar prueba a LILYGO
+</button>
+
+<button id="abrir" disabled>
+ABRIR
+</button>
+
+<button id="cerrar" disabled>
+CERRAR
+</button>
+
+<button id="consultar" disabled>
+ESTADO
+</button>
+
+<div id="log" class="log">
+Iniciando conexión MQTT…
+</div>
+
+<p class="note">
+Servidor público de pruebas.
+No utilizar para controlar válvulas reales.
+</p>
+
+</main>
+
+<script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
+
+<script>
+
+const estado = document.getElementById('estado');
+const lilygo = document.getElementById('lilygo');
+const log = document.getElementById('log');
+
+const topic = 'riego/lilygo/prueba';
+const topicRespuesta = 'riego/lilygo/respuesta';
+
+const botones = [
+  'enviar',
+  'abrir',
+  'cerrar',
+  'consultar'
+];
+
+const respuestas = {
+  PRUEBA: 'PRUEBA_OK',
+  ABRIR: 'ABRIR_RECIBIDO',
+  CERRAR: 'CERRAR_RECIBIDO',
+  ESTADO: 'CONECTADO'
+};
+
+let temporizador = null;
+let respuestaEsperada = null;
+let suscrito = false;
+
+function mostrar(s){
+  log.textContent =
+    new Date().toLocaleTimeString('es-ES')
+    + ' · ' + s;
 }
-</script></body></html>
+
+function activarBotones(activo){
+  botones.forEach(id => {
+    document.getElementById(id).disabled = !activo;
+  });
+}
+
+function estadoLilygo(texto, clase){
+  lilygo.textContent = texto;
+  lilygo.className = clase;
+}
+
+function cancelarEspera(){
+  clearTimeout(temporizador);
+  temporizador = null;
+  respuestaEsperada = null;
+}
+
+function desconectado(texto){
+  suscrito = false;
+  cancelarEspera();
+  estado.textContent = texto;
+  estado.className = 'error';
+  estadoLilygo('Sin comprobar','espera');
+  activarBotones(false);
+}
+
+if(typeof mqtt === 'undefined'){
+
+  estado.textContent = 'Error de librería';
+  estado.className = 'error';
+  mostrar('No se pudo cargar MQTT.');
+
+} else {
+
+  const cliente = mqtt.connect(
+    'wss://broker.emqx.io:8084/mqtt',
+    {
+      clientId:
+        'riego_web_' +
+        Math.random().toString(16).slice(2),
+      reconnectPeriod:3000,
+      connectTimeout:12000,
+      clean:true
+    }
+  );
+
+  // CONEXION AL SERVIDOR
+
+  cliente.on('connect', () => {
+
+    estado.textContent = 'Conectado';
+    estado.className = 'ok';
+
+    cliente.subscribe(
+      topicRespuesta,
+      {qos:1},
+      (err, granted) => {
+
+        if(err || !granted || !granted.length ||
+           granted[0].qos > 2){
+          mostrar('Error al suscribirse a respuestas');
+          return;
+        }
+
+        suscrito = true;
+        activarBotones(true);
+
+        mostrar(
+          'Conectado. Ya puedes enviar la prueba.'
+        );
+      }
+    );
+  });
+
+  // RECEPCION DE RESPUESTAS
+
+  cliente.on('message', (tema, mensaje, paquete) => {
+
+    if(tema !== topicRespuesta) return;
+    if(paquete.retain) return;
+
+    const respuesta = mensaje.toString().trim();
+
+    if(respuesta !== respuestaEsperada) return;
+
+    cancelarEspera();
+
+    estadoLilygo(
+      'Responde correctamente',
+      'ok'
+    );
+
+    mostrar(
+      '✓ Confirmación recibida: ' + respuesta
+    );
+
+    activarBotones(cliente.connected && suscrito);
+
+  });
+
+  // ENVIAR ORDENES
+
+  function enviarOrden(orden){
+
+    if(!cliente.connected || !suscrito) return;
+    if(respuestaEsperada !== null) return;
+
+    respuestaEsperada = respuestas[orden];
+
+    activarBotones(false);
+
+    estadoLilygo(
+      'Esperando respuesta…',
+      'espera'
+    );
+
+    mostrar('Orden enviada: ' + orden);
+
+    temporizador = setTimeout(() => {
+
+      cancelarEspera();
+
+      estadoLilygo(
+        'Sin respuesta',
+        'error'
+      );
+
+      mostrar(
+        'No se recibió confirmación de LILYGO'
+      );
+
+      activarBotones(cliente.connected && suscrito);
+
+    },30000);
+
+    cliente.publish(
+      topic,
+      orden,
+      {qos:0,retain:false},
+      err => {
+
+        if(err && respuestaEsperada === respuestas[orden]){
+
+          cancelarEspera();
+
+          estadoLilygo(
+            'Sin confirmar',
+            'error'
+          );
+
+          mostrar(
+            'Error al enviar: ' + err.message
+          );
+
+          activarBotones(cliente.connected && suscrito);
+        }
+      }
+    );
+  }
+
+  // BOTONES
+
+  document.getElementById('enviar')
+    .addEventListener('click', () => {
+      enviarOrden('PRUEBA');
+    });
+
+  document.getElementById('abrir')
+    .addEventListener('click', () => {
+      enviarOrden('ABRIR');
+    });
+
+  document.getElementById('cerrar')
+    .addEventListener('click', () => {
+      enviarOrden('CERRAR');
+    });
+
+  document.getElementById('consultar')
+    .addEventListener('click', () => {
+      enviarOrden('ESTADO');
+    });
+
+  // ESTADOS DE CONEXION
+
+  cliente.on('reconnect', () => {
+    desconectado('Reconectando…');
+  });
+
+  cliente.on('offline', () => {
+    desconectado('Sin conexión');
+  });
+
+  cliente.on('close', () => {
+    desconectado('Desconectado');
+  });
+
+  cliente.on('error', e => {
+    mostrar('Error MQTT: ' + e.message);
+  });
+
+}
+
+</script>
+
+</body>
+</html>
