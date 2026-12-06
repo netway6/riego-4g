@@ -4,7 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Riego 4G · Prueba</title>
+<title>Riego 4G</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icono-riego.png">
+<link rel="icon" type="image/png" href="icono-riego.png">
+<meta name="apple-mobile-web-app-title" content="Riego 4G">
 
 <style>
 *{box-sizing:border-box}
@@ -130,240 +133,99 @@ No utilizar para controlar válvulas reales.
 <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
 
 <script>
-
 const estado = document.getElementById('estado');
 const lilygo = document.getElementById('lilygo');
 const log = document.getElementById('log');
-
 const topic = 'riego/lilygo/prueba';
 const topicRespuesta = 'riego/lilygo/respuesta';
-
-const botones = [
-  'enviar',
-  'abrir',
-  'cerrar',
-  'consultar'
-];
-
-const respuestas = {
-  PRUEBA: 'PRUEBA_OK',
-  ABRIR: 'ABRIR_RECIBIDO',
-  CERRAR: 'CERRAR_RECIBIDO',
-  ESTADO: 'CONECTADO'
-};
-
-let temporizador = null;
-let respuestaEsperada = null;
-let suscrito = false;
-
-function mostrar(s){
-  log.textContent =
-    new Date().toLocaleTimeString('es-ES')
-    + ' · ' + s;
-}
-
-function activarBotones(activo){
-  botones.forEach(id => {
-    document.getElementById(id).disabled = !activo;
+const respuestas = {PRUEBA:'PRUEBA_OK', ABRIR:'ABRIR_RECIBIDO', CERRAR:'CERRAR_RECIBIDO', ESTADO:'CONECTADO'};
+const botones = ['enviar','abrir','cerrar','consultar'];
+let cliente = null, generacion = 0, suscrito = false, pendiente = null;
+let espera = null, reintento = null, plazoSuscripcion = null, ocultoDesde = 0;
+let ultimoEstado = 0, ultimoReinicio = 0;
+function mostrar(s){log.textContent = new Date().toLocaleTimeString('es-ES')+' · '+s;}
+function indicador(el,s,clase){el.textContent=s;el.className=clase;}
+function actualizarBotones(){botones.forEach(id=>document.getElementById(id).disabled=!(cliente && cliente.connected && suscrito && !pendiente && !document.hidden));}
+function cancelar(){clearTimeout(espera);espera=null;pendiente=null;}
+function limpiar(){cancelar();clearTimeout(reintento);clearTimeout(plazoSuscripcion);suscrito=false;ultimoEstado=0;actualizarBotones();}
+function desconectado(s){limpiar();indicador(estado,s,'espera');indicador(lilygo,'Sin comprobar','espera');}
+function iniciar(){
+  if(typeof mqtt==='undefined'){indicador(estado,'Error de librería','error');mostrar('No se pudo cargar MQTT. Recarga la página.');return;}
+  const g=++generacion;
+  const anterior=cliente;cliente=null;desconectado('Conectando…');
+  if(anterior) anterior.end(true);
+  ultimoReinicio=Date.now();
+  const c=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{
+    clientId:'riego_web_'+Math.random().toString(16).slice(2),
+    reconnectPeriod:3000,connectTimeout:12000,keepalive:20,clean:true,
+    resubscribe:false,queueQoSZero:false
   });
-}
-
-function estadoLilygo(texto, clase){
-  lilygo.textContent = texto;
-  lilygo.className = clase;
-}
-
-function cancelarEspera(){
-  clearTimeout(temporizador);
-  temporizador = null;
-  respuestaEsperada = null;
-}
-
-function desconectado(texto){
-  suscrito = false;
-  cancelarEspera();
-  estado.textContent = texto;
-  estado.className = 'error';
-  estadoLilygo('Sin comprobar','espera');
-  activarBotones(false);
-}
-
-if(typeof mqtt === 'undefined'){
-
-  estado.textContent = 'Error de librería';
-  estado.className = 'error';
-  mostrar('No se pudo cargar MQTT.');
-
-} else {
-
-  const cliente = mqtt.connect(
-    'wss://broker.emqx.io:8084/mqtt',
-    {
-      clientId:
-        'riego_web_' +
-        Math.random().toString(16).slice(2),
-      reconnectPeriod:3000,
-      connectTimeout:12000,
-      clean:true
+  cliente=c;
+  const vigente=()=>generacion===g && cliente===c;
+  let intento=0;
+  function suscribir(){
+    if(!vigente()||!c.connected||document.hidden)return;
+    suscrito=false;actualizarBotones();
+    indicador(estado,'Conectado · suscribiendo…','espera');
+    const n=++intento;
+    clearTimeout(plazoSuscripcion);clearTimeout(reintento);
+    function fallo(m){
+      if(!vigente()||n!==intento)return;
+      ++intento;clearTimeout(plazoSuscripcion);
+      mostrar(m);indicador(estado,'Recuperando suscripción…','espera');
+      reintento=setTimeout(()=>{if(vigente()&&c.connected)suscribir();},3000);
     }
-  );
-
-  // CONEXION AL SERVIDOR
-
-  cliente.on('connect', () => {
-
-    estado.textContent = 'Conectado';
-    estado.className = 'ok';
-
-    cliente.subscribe(
-      topicRespuesta,
-      {qos:1},
-      (err, granted) => {
-
-        if(err || !granted || !granted.length ||
-           granted[0].qos > 2){
-          mostrar('Error al suscribirse a respuestas');
-          return;
-        }
-
-        suscrito = true;
-        activarBotones(true);
-
-        mostrar(
-          'Conectado. Ya puedes enviar la prueba.'
-        );
+    plazoSuscripcion=setTimeout(()=>fallo('Sin confirmación de suscripción. Reintentando…'),10000);
+    c.subscribe(topicRespuesta,{qos:1},(err,granted)=>{
+      if(!vigente()||n!==intento||!c.connected)return;
+      if(err||!granted||!granted.some(x=>x.topic===topicRespuesta&&x.qos<=2)){
+        fallo('Error de suscripción. Reintentando…');return;
       }
-    );
-  });
-
-  // RECEPCION DE RESPUESTAS
-
-  cliente.on('message', (tema, mensaje, paquete) => {
-
-    if(tema !== topicRespuesta) return;
-    if(paquete.retain) return;
-
-    const respuesta = mensaje.toString().trim();
-
-    if(respuesta !== respuestaEsperada) return;
-
-    cancelarEspera();
-
-    estadoLilygo(
-      'Responde correctamente',
-      'ok'
-    );
-
-    mostrar(
-      '✓ Confirmación recibida: ' + respuesta
-    );
-
-    activarBotones(cliente.connected && suscrito);
-
-  });
-
-  // ENVIAR ORDENES
-
-  function enviarOrden(orden){
-
-    if(!cliente.connected || !suscrito) return;
-    if(respuestaEsperada !== null) return;
-
-    respuestaEsperada = respuestas[orden];
-
-    activarBotones(false);
-
-    estadoLilygo(
-      'Esperando respuesta…',
-      'espera'
-    );
-
-    mostrar('Orden enviada: ' + orden);
-
-    temporizador = setTimeout(() => {
-
-      cancelarEspera();
-
-      estadoLilygo(
-        'Sin respuesta',
-        'error'
-      );
-
-      mostrar(
-        'No se recibió confirmación de LILYGO'
-      );
-
-      activarBotones(cliente.connected && suscrito);
-
-    },30000);
-
-    cliente.publish(
-      topic,
-      orden,
-      {qos:0,retain:false},
-      err => {
-
-        if(err && respuestaEsperada === respuestas[orden]){
-
-          cancelarEspera();
-
-          estadoLilygo(
-            'Sin confirmar',
-            'error'
-          );
-
-          mostrar(
-            'Error al enviar: ' + err.message
-          );
-
-          activarBotones(cliente.connected && suscrito);
-        }
-      }
-    );
-  }
-
-  // BOTONES
-
-  document.getElementById('enviar')
-    .addEventListener('click', () => {
-      enviarOrden('PRUEBA');
-    });
-
-  document.getElementById('abrir')
-    .addEventListener('click', () => {
-      enviarOrden('ABRIR');
-    });
-
-  document.getElementById('cerrar')
-    .addEventListener('click', () => {
-      enviarOrden('CERRAR');
-    });
-
-  document.getElementById('consultar')
-    .addEventListener('click', () => {
+      clearTimeout(plazoSuscripcion);suscrito=true;
+      indicador(estado,'Conectado','ok');actualizarBotones();
       enviarOrden('ESTADO');
     });
-
-  // ESTADOS DE CONEXION
-
-  cliente.on('reconnect', () => {
-    desconectado('Reconectando…');
+  }
+  c.on('connect',()=>{if(vigente()){limpiar();suscribir();}});
+  c.on('message',(tema,mensaje,paquete)=>{
+    if(!vigente()||!suscrito||tema!==topicRespuesta||paquete.retain||!pendiente)return;
+    const r=mensaje.toString().trim();if(r!==pendiente.respuesta)return;
+    cancelar();ultimoEstado=Date.now();indicador(lilygo,'Responde correctamente','ok');
+    mostrar('✓ Confirmación recibida: '+r);actualizarBotones();
   });
-
-  cliente.on('offline', () => {
-    desconectado('Sin conexión');
+  for(const evento of ['reconnect','offline','close']) c.on(evento,()=>{
+    if(vigente()){++intento;desconectado(evento==='offline'?'Sin conexión':'Reconectando…');}
   });
-
-  cliente.on('close', () => {
-    desconectado('Desconectado');
-  });
-
-  cliente.on('error', e => {
-    mostrar('Error MQTT: ' + e.message);
-  });
-
+  c.on('error',e=>{if(vigente())mostrar('Error MQTT: '+e.message);});
 }
-
+function enviarOrden(orden){
+  if(!cliente||!cliente.connected||!suscrito||pendiente||document.hidden)return;
+  const c=cliente, p={orden,respuesta:respuestas[orden]};pendiente=p;
+  actualizarBotones();indicador(lilygo,'Esperando respuesta…','espera');mostrar('Orden enviada: '+orden);
+  function fallo(s){if(pendiente!==p)return;cancelar();ultimoEstado=0;indicador(lilygo,'Sin respuesta','error');mostrar(s);actualizarBotones();}
+  espera=setTimeout(()=>fallo('No se recibió confirmación de LILYGO'),30000);
+  c.publish(topic,orden,{qos:0,retain:false},err=>{if(err)fallo('Error al enviar: '+err.message);});
+}
+['PRUEBA','ABRIR','CERRAR','ESTADO'].forEach((orden,i)=>document.getElementById(botones[i]).addEventListener('click',()=>enviarOrden(orden)));
+function recuperar(forzar=false){
+  if(document.hidden)return;
+  if(forzar||!cliente||!cliente.connected||!suscrito){
+    if(Date.now()-ultimoReinicio>1500)iniciar();
+  }else if(!pendiente){enviarOrden('ESTADO');}
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ocultoDesde=Date.now();cancelar();ultimoEstado=0;indicador(lilygo,'Sin comprobar','espera');actualizarBotones();}
+  else{const volver=ocultoDesde>0;ocultoDesde=0;recuperar(volver);actualizarBotones();}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)recuperar(true);});
+window.addEventListener('online',()=>recuperar(true));
+window.addEventListener('offline',()=>desconectado('Sin Internet'));
+setInterval(()=>{
+  if(document.hidden)return;
+  if(!cliente||!cliente.connected||!suscrito){if(Date.now()-ultimoReinicio>45000)iniciar();return;}
+  if(!pendiente&&Date.now()-ultimoEstado>=60000)enviarOrden('ESTADO');
+},15000);
+iniciar();
 </script>
 
 </body>
