@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./icono-riego.png"><link rel="icon" type="image/png" href="./icono-riego.png"><meta name="apple-mobile-web-app-title" content="Riego4G Real"><title>Riego 4G · Banco real R2.12 · R19A</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://broker.emqx.io:8084" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js">
+<style>
+:root{--green:#164b39;--accent:#21795a;--ink:#24352e;--muted:#65736d;--border:#dce4df;--bg:#f4f7f5;--red:#c55555}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--ink);padding:10px 13px}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d5ab45;outline-offset:2px}.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}.danger{background:#b54242;color:white;border-color:#b54242}.muted,small{color:var(--muted);font-size:13px}.top{background:var(--green);color:white;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:2}.top button{background:transparent;color:white;border:0;font-size:25px;padding:5px 12px}.brand{font-size:23px;font-weight:750;letter-spacing:-.6px}.wrap{max-width:680px;margin:auto;padding:16px 14px 185px}.demo{background:#fff3d4;color:#74551d;font-size:12px;text-align:center;padding:8px 12px;border-bottom:1px solid #e8d9ad}.head{text-align:center;padding:15px 4px 21px}.head h1{font-size:23px;margin:0 0 7px}.head p{margin:6px 0}.online{color:#21795a}.offline{color:#b54242}.station{display:flex;align-items:center;background:white;border:1px solid var(--border);border-radius:9px;margin:10px 0;min-height:68px;overflow:hidden}.station .main{flex:1;display:flex;align-items:center;gap:13px;border:0;background:transparent;text-align:left;min-width:0;padding:13px}.station strong{display:block;overflow-wrap:anywhere}.station small{display:block;margin-top:3px}.dot{display:inline-block;width:25px;height:25px;border:3px solid #e8eeea;border-radius:50%;flex:none;background:#a6ada8}.dot.open{background:#2b9669}.dot.closed{background:#c95f5f}.gear{font-size:24px;color:#778780;border:0;background:transparent;border-left:1px solid #eef0ee;border-radius:0;min-width:55px;align-self:stretch}.footer{position:fixed;bottom:0;left:0;right:0;background:var(--green);color:white;text-align:center;padding:12px 12px calc(13px + env(safe-area-inset-bottom));z-index:2;font-size:14px}.footer small{color:#d8e9df}.fab{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));right:max(17px,calc((100vw - 650px)/2));background:var(--accent);color:white;border:0;border-radius:16px;width:62px;height:62px;display:grid;place-items:center;box-shadow:0 3px 14px #0002;z-index:3}.fab svg{width:28px;height:28px}.overlay{position:fixed;inset:0;background:#0006;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px}.overlay[hidden]{display:none}.drawer{align-items:stretch;justify-content:flex-start;padding:0}.drawer .panel{border-radius:0;width:min(88vw,360px);height:100%;max-height:none;background:#243a31;color:white}.drawer .menuitem{background:#2c463a;color:white;border-color:#41584d}.sheet{align-items:flex-end;justify-content:flex-end;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}.sheet .panel{width:min(100%,440px);max-height:85vh}.panel{background:white;border-radius:14px;width:min(100%,550px);max-height:88vh;overflow:auto;box-shadow:0 8px 35px #0003}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--border);position:sticky;top:0;background:inherit;z-index:1}.panelhead h2{margin:0;font-size:19px}.close{border:0;background:transparent;color:inherit;font-size:24px;padding:0 10px}.content{padding:15px}.menuitem{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--border);min-height:49px}.group{background:#e8eeea;padding:9px 13px;font-size:13px;color:#53645a;font-weight:700}.drawer .group{background:#172a21;color:#b8cfc0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.listitem{border:1px solid var(--border);border-radius:9px;padding:12px;margin:8px 0}.listitem p{margin:6px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.wide{width:100%;margin-top:10px}.formlabel{display:block;font-weight:650;margin:14px 0 5px}input:not([type=checkbox]),select{min-height:44px;padding:9px 10px;border:1px solid #aebfb4;border-radius:8px;background:white;width:100%;color:var(--ink)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);vertical-align:middle}.check{display:flex;align-items:center;gap:10px;padding:9px 0}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days label{display:grid;place-items:center;gap:3px;border:1px solid var(--border);border-radius:7px;padding:7px 0}.notice{padding:10px;background:#fff3d4;color:#74551d;font-size:13px;border-radius:7px;margin:8px 0}.toast{position:fixed;bottom:calc(155px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#263c31;color:white;border-radius:8px;padding:10px 14px;max-width:90vw;width:max-content;z-index:20;font-size:14px;box-shadow:0 4px 12px #0003}.toast[hidden]{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f0;padding:10px;font-size:12px}.timeline{display:grid;grid-template-columns:48px 1fr;gap:7px;align-items:center;margin:10px 0}.track{position:relative;background:#edf2ef;height:27px;border-radius:4px;overflow:hidden}.bar{position:absolute;height:100%;background:#35916c;min-width:2px}.empty{text-align:center;padding:26px 8px;color:var(--muted)}
+.panelhead{background:var(--green);color:white;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px}.panelhead h2{text-align:center;font-size:17px;overflow-wrap:anywhere}.back{background:transparent;color:white;border:0;padding:5px 7px;font-size:15px;white-space:nowrap;font-weight:650}.drawer .panelhead{background:#172a21}.footer{background:#397c9e}.fab{background:#65736d}.panelhead .close{color:white}.station .gear{color:#65736d}.station .main{min-height:68px}.duration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.duration-grid .formlabel{font-size:13px}.accordion{border:1px solid var(--border);border-radius:8px;margin:9px 0;background:#f8faf8}.accordion summary{padding:14px;cursor:pointer;font-weight:650}.accordion[open] summary{border-bottom:1px solid var(--border)}.preview-row{display:grid;grid-template-columns:minmax(65px,25%) 1fr;gap:8px;align-items:center;margin:10px 0}.axis{font-size:11px;text-align:right;white-space:pre-wrap;color:var(--muted)}.track{background:repeating-linear-gradient(to right,#edf2ef 0,#edf2ef calc(25% - 1px),#b8c5bd calc(25% - 1px),#b8c5bd 25%)}.group{margin-top:12px;border-radius:4px}.technical summary{background:#303832;color:white;border-radius:7px}.supervision{background:white;border:1px solid var(--border);border-radius:9px;padding:12px;margin:0 0 16px}.supervision summary{font-weight:650;cursor:pointer}.metric{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}.metric strong{text-align:right;overflow-wrap:anywhere}.metric:last-child{border:0}
+/* Tarjetas de salidas — Riego 4G V3.16 */
+.valve-card{background:#fff;border:1px solid var(--border);border-radius:16px;margin:12px 0;padding:14px 15px;box-shadow:0 3px 12px #164b3909;border-left:4px solid #a6ada8}.valve-card.open{border-left-color:#25865d}.valve-card.closed{border-left-color:#c95f5f}.valve-card .valve-top{display:flex;gap:8px;align-items:center}.valve-card .main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;padding:4px 0}.valve-card .main strong{display:block;font-size:17px;overflow-wrap:anywhere}.valve-card .main small{display:block;margin-top:3px}.valve-card .gear{border:1px solid var(--border);background:#f4f7f5;border-radius:12px;min-width:46px;width:46px;height:46px;padding:0;align-self:center;flex:none}.valve-card .dot{width:20px;height:20px}.valve-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0 10px}.valve-metric{background:#f4f7f5;border-radius:9px;padding:10px;min-width:0}.valve-metric small{display:block}.valve-metric strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;margin-top:4px}.valve-progress{height:8px;border-radius:9px;background:#e4ebe6;margin:11px 0 6px;overflow:hidden}.valve-progress.unknown{background:repeating-linear-gradient(135deg,#e4ebe6 0 7px,#f2f5f3 7px 14px)}.valve-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.valve-master{font-size:13px;margin:12px 0 4px;color:var(--muted)}.valve-card .main:focus-visible,.valve-card .gear:focus-visible{outline:3px solid #d5ab45}.valve-state-open{color:var(--accent)}.valve-state-closed{color:#a34848}
+
+/* V3.16: llaves de paso visuales */
+.valve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.valve-card{margin:0;padding:11px 9px;border-left-width:3px;min-width:0;display:flex;flex-direction:column;gap:7px}.valve-card .valve-top{min-height:48px;align-items:flex-start;gap:4px}.valve-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.2;padding-top:5px}.valve-name small{display:block;margin-top:3px;font-size:11px}.valve-card .gear{width:44px;min-width:44px;height:44px;font-size:24px;padding:0}.valve-handle{border:0;background:transparent;padding:0;width:100%;display:block;min-height:0;touch-action:manipulation}.valve-handle:disabled{opacity:1;cursor:default}.valve-handle svg{display:block;width:100%;max-height:144px;overflow:visible}.lever{transform-origin:85px 48px;transform:rotate(-90deg);fill:#c55050}.lever.open{transform:rotate(0deg);fill:#22976b}.lever.unknown{fill:#89959a}.lever.turn-open{animation:openLever .32s ease-out both}.lever.turn-closed{animation:closeLever .32s ease-out both}@keyframes openLever{from{transform:rotate(-90deg)}to{transform:rotate(0deg)}}@keyframes closeLever{from{transform:rotate(0deg)}to{transform:rotate(-90deg)}}@media(prefers-reduced-motion:reduce){.lever{animation:none!important}}.valve-status{text-align:center;font-size:12px;font-weight:750;line-height:1.25;min-height:30px;display:grid;place-items:center}.valve-action{width:100%;font-size:14px;font-weight:650;padding:8px 4px;touch-action:manipulation}.valve-action.open-action{color:#176647;border-color:#94b9a5;background:#f1faf4}.valve-action.close-action{color:#a34848;border-color:#e4b7b7;background:#fff5f5}.valve-card .valve-master{text-align:center;margin:0;font-size:12px;min-height:44px;display:grid;place-items:center}.timer-area{padding:7px;background:#f1f7f3;border-radius:8px}.timer-area[hidden]{display:none}.timer-number{font-variant-numeric:tabular-nums;font-weight:750;font-size:20px;display:block;text-align:center}.timer-area small{font-size:11px;display:block;text-align:center}.valve-progress{height:8px;margin:6px 0}.progress-fill{background:#22976b;height:100%;width:0%;border-radius:8px;transition:width .25s linear}.valve-last{font-size:10px;overflow-wrap:anywhere;margin-top:auto}.valve-grid .valve-card.closed .valve-status{color:#a34848}.valve-grid .valve-card.open .valve-status{color:#176647}.valve-grid .valve-card:not(.open):not(.closed) .valve-status{color:var(--muted)}.valve-card .flow-note{font-size:11px;text-align:center}.supervision{margin-bottom:10px}.head{padding:8px 4px 12px}.wrap{padding-left:10px;padding-right:10px}@media(min-width:480px){.valve-grid{gap:14px}.valve-card{padding:14px}.valve-name{font-size:17px}.valve-handle svg{max-height:175px}}@media(max-width:350px){.valve-card .gear{min-width:38px;width:38px}.valve-name{font-size:13px}.timer-number{font-size:17px}}
+.pump-rotor{transform-origin:115px 83px}.pump-rotor.running{animation:spinPump 1.4s linear infinite}@keyframes spinPump{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pump-rotor.running{animation:none}}
+.pump-flow{animation:pumpFlow 1.15s ease-in-out infinite alternate}@keyframes pumpFlow{from{opacity:.42}to{opacity:1}}@media(prefers-reduced-motion:reduce){.pump-flow{animation:none;opacity:1}}
+
+.check[hidden]{display:none!important}
+.toast{pointer-events:none}
+[hidden]{display:none!important}
+
+/* Estado destacado, plegable */
+.supervision{padding:0 12px 12px;border:1px solid #a6c8b7;background:#f8fcf9;box-shadow:0 2px 6px #164b3910;overflow:hidden}
+.supervision summary{margin:0 -12px;padding:13px 15px;background:#dceee4;color:#164b39;font-size:16px;font-weight:750;line-height:1.35}
+.supervision[open] summary{border-bottom:1px solid #bad4c4;margin-bottom:3px}
+.supervision:not([open]){padding-bottom:0}
+.supervision .metric{border-color:#dbe9df}
+.confirm-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#13221db0}
+.confirm-box{background:white;border-radius:14px;padding:20px;max-width:400px;width:100%;box-shadow:0 12px 36px #0004;color:var(--ink)}
+.confirm-box h2{margin:0 0 10px;font-size:19px;color:var(--green)}
+.confirm-box p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}
+.confirm-box .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* V3.16: navegación superior y estado visible */
+.top{display:block;padding:0;gap:0;box-shadow:0 2px 8px #132f2920}
+.top-main{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;text-align:center;padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+.top-main .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-main #general{justify-self:start}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:0}
+.top-main button{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;border-radius:8px;touch-action:manipulation}
+.top-main button:hover{background:#ffffff18}
+.top .device-menu{color:#fff;background:transparent}
+.device-menu svg{width:24px;height:24px;display:block}
+.device-sheet{align-items:flex-start;justify-content:flex-end;padding:64px max(10px,env(safe-area-inset-right)) 12px 10px}
+.device-sheet .panel{width:min(100%,440px);max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}
+.supervision{border:2px solid #21795a;border-radius:12px;background:#fff;box-shadow:0 3px 12px #164b391c;margin-bottom:16px}
+.supervision summary{background:#176047;color:#fff;font-size:18px;font-weight:800;padding:16px 15px;letter-spacing:.1px}
+.supervision[open] summary{border-bottom:1px solid #164b39;margin-bottom:6px}
+.supervision .metric{padding:10px 0}
+.wrap{padding-bottom:115px}
+@media(max-width:350px){.top-main{grid-template-columns:44px minmax(0,1fr) 88px}.top-main .brand{font-size:19px}}
+
+/* V3.16: estado prioritario, siempre identificable */
+.supervision{border:2px solid #176047;border-radius:15px;box-shadow:0 5px 16px #164b3922;padding:0 13px 12px;margin:4px 0 20px;overflow:hidden}
+.supervision summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 13px;margin:0 -13px;background:#124b38;color:#fff;cursor:pointer;line-height:1.2;font-size:18px;letter-spacing:0}
+.supervision summary::-webkit-details-marker{display:none}
+.status-icon{width:37px;height:37px;flex:none;border-radius:10px;background:#ffffff20;display:grid;place-items:center}
+.status-icon svg{width:25px;height:25px}
+.status-heading{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.status-title{font-size:clamp(16px,4.4vw,20px);font-weight:800;line-height:1.2}
+.status-sub{font-size:12px;font-weight:600;line-height:1.35;color:#e3f3eb;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#76e3a9;display:inline-block;flex:none}
+.status-dot.warn{background:#ffcf77}.status-dot.bad{background:#ff9b9b}
+.status-chevron{font-size:18px;flex:none;transition:transform .2s ease;transform:rotate(-90deg)}
+.supervision[open] .status-chevron{transform:rotate(0)}
+.supervision[open] summary{margin-bottom:10px;border-bottom:0}
+.supervision .metric:first-of-type{background:#e8f4ec;border:1px solid #c7e2d0;border-radius:9px;padding:12px 10px;margin-bottom:3px;color:#164b39;align-items:center}
+.supervision .metric:first-of-type strong{font-size:15px}
+.supervision .metric{padding:9px 0}
+.supervision>small{display:block;margin-top:8px;line-height:1.4}
+.supervision:not([open]){padding-bottom:0}
+@media(prefers-reduced-motion:reduce){.status-chevron{transition:none}}
+
+
+/* V3.16: acceso visible y compacto al estado */
+.supervision{margin:2px 0 15px;box-shadow:0 3px 10px #164b3920}
+.supervision summary{padding:10px 12px;gap:9px;min-height:70px}
+.status-title{font-size:clamp(15px,4.2vw,19px)}
+.status-icon{width:32px;height:32px;border-radius:8px}
+.status-icon svg{width:22px;height:22px}
+.status-toggle{display:flex;align-items:center;justify-content:center;flex:none;min-width:65px;min-height:48px;color:#fff}
+.status-chevron{display:flex;align-items:center;justify-content:center;gap:1px;width:65px;height:45px;border-radius:10px;background:#ffffff20;border:1px solid #ffffff85;transform:none;transition:background .15s}
+.status-chevron .status-search{width:29px;height:29px;flex:none}
+.status-chevron .status-arrow{width:26px;height:26px;flex:none;transition:transform .18s ease}
+.supervision[open] .status-chevron .status-arrow{transform:rotate(180deg)}
+.supervision summary:hover .status-chevron{background:#ffffff35}
+.supervision summary:focus-visible{outline:3px solid #d5ab45;outline-offset:-4px}
+.head{padding:7px 4px 12px}.head h1{margin-bottom:5px}.head p{margin:3px 0}
+@media(max-width:350px){.status-icon{display:none}.supervision summary{gap:7px}.status-title{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.status-chevron svg{transition:none}}
+
+
+/* V3.16: finca, modelo y estado en una sola cabecera; cuatro llaves compactas */
+.status-device{font-size:13px;font-weight:650;line-height:1.2;color:#fff;overflow-wrap:anywhere}.status-model{font-size:11px;color:#c5e0d1;white-space:nowrap}.status-title{overflow-wrap:anywhere}.status-heading{gap:4px}.supervision summary{min-height:82px;padding:9px 10px}.supervision{margin:0 0 10px}.status-sub{font-size:12px}.demo{padding:4px 8px;font-size:10px;font-weight:650}.wrap{padding-top:9px;padding-bottom:calc(65px + env(safe-area-inset-bottom))}.footer{padding:6px 8px calc(7px + env(safe-area-inset-bottom));font-size:12px;line-height:1.3}.footer small{font-size:11px}.valve-card{gap:3px;padding:8px 8px;border-radius:13px}.valve-card .valve-top{min-height:44px;align-items:center}.valve-name{padding-top:0;font-size:15px}.valve-name small{margin-top:2px}.valve-handle svg{height:auto;max-height:112px}.valve-status{min-height:20px;font-size:11px;line-height:1.15}.valve-action{min-height:44px;padding:6px 4px;font-size:14px}.valve-last{font-size:10px;line-height:1.15}.valve-grid{gap:8px;align-items:stretch}.timer-area{padding:4px 6px}.timer-number{font-size:18px}.timer-area small{font-size:10px}.timer-area .valve-progress{height:6px;margin:3px 0}.valve-card .valve-master{min-height:44px}.valve-card .flow-note{font-size:10px}
+@media(max-width:480px){.status-icon{width:30px;height:30px}.status-title{font-size:16px}.status-toggle{min-width:58px}.status-chevron{width:58px}.status-chevron .status-search{width:26px}.status-chevron .status-arrow{width:23px}.supervision summary{gap:7px}.valve-handle svg{max-height:clamp(76px,13dvh,112px)}.top-main{padding-top:2px;padding-bottom:2px}.valve-grid{gap:8px}}
+@media(max-width:350px){.status-icon{display:none}.valve-name{font-size:13px}.status-title{font-size:15px}}
+@media(min-width:481px){.valve-handle svg{max-height:140px}.valve-card{padding:10px 12px}.valve-grid{gap:12px}}
+
+/* V3.16: finca como título, modelo corto y conexión en una línea */
+.supervision summary{min-height:64px;padding:8px 12px;gap:8px}.status-heading{gap:4px}.status-title{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}.status-sub{font-size:12px;gap:6px;color:#bcebd0}.status-model{font-size:12px;font-weight:650;color:white;margin-right:5px}.supervision{margin-bottom:8px}.footer{padding:4px 8px calc(5px + env(safe-area-inset-bottom));line-height:1.15}.footer small{font-size:10px}.wrap{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+
+.bank-note{padding:9px 12px;font-size:13px;border:1px solid #e8d9ad;background:#fff3d4;border-radius:8px;margin:9px 0}.bank-code{width:100%;margin:7px 0 12px;padding:12px;border:1px solid #bbc9c1;border-radius:8px}.bank-card button:disabled{opacity:.55}.bank-card .valve-handle:disabled{opacity:1}.bank-detail{padding:12px}.bank-actions{display:flex;gap:8px;flex-wrap:wrap}.bank-actions button{flex:1}
+#stopPanel{margin-bottom:10px}#stopFeedback{margin:4px 0;min-height:48px}#stopPanel small{display:block;color:var(--muted);font-size:12px}#stopRiego{touch-action:manipulation}
+.pressure-box{border:1px solid var(--border);border-radius:11px;padding:12px;margin:9px 10px 12px;display:grid;gap:4px;background:#fff}.pressure-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}.pressure-value{font-size:27px;color:var(--green);font-variant-numeric:tabular-nums}.pressure-detail{font-size:12px;color:var(--muted)}
+
+.history-content{padding:12px 14px 18px}.hist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.hist-toolbar strong{font-size:15px}.hist-count{display:grid;gap:3px;min-width:0}.hist-count small{font-size:12px;line-height:1.25}.hist-toolbar button{min-width:100px;flex-shrink:0}.hist-summary{display:grid;gap:3px;padding:2px 0 7px}.hist-card{border:1px solid var(--border);border-radius:11px;padding:12px;margin:9px 0;background:#fff}.hist-card-head{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}.hist-card-head>strong{font-size:16px}.hist-tag{border-radius:18px;padding:5px 9px;font-size:12px;font-weight:650;line-height:1.15}.hist-ok{color:#176047;background:#e4f2e9}.hist-alert{color:#985421;background:#fff0d9}.hist-neutral{color:#52665a;background:#edf2ef}.hist-kind{font-size:12px;color:var(--muted);margin:7px 0 10px}.hist-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;padding:9px 0;border-top:1px solid var(--border)}.hist-fields>div{display:grid;align-content:start;gap:3px}.hist-fields small,.hist-water small{font-size:11px}.hist-fields strong{font-size:13px;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hist-water{background:#e8f4ec;border:1px solid #d5e7db;border-radius:8px;padding:9px 10px;display:grid;gap:3px}.hist-water strong{font-size:23px;color:var(--green);font-weight:750;line-height:1.1;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hist-foot{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:8px}.history-content>.hist-foot{font-size:12px;margin:10px 0 0}.history-content .notice{font-size:13px;line-height:1.4}.hist-export{border:1px solid var(--border);border-radius:10px;padding:12px;margin:9px 0;background:#f6faf7;display:grid;gap:7px}.hist-export small{line-height:1.4}.hist-export-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.hist-export-actions button{padding:9px 5px;font-size:13px;font-weight:650}.hist-export textarea{font:12px system-ui;width:100%;border:1px solid var(--border);border-radius:7px;padding:8px;resize:vertical;color:var(--ink);background:white}
+
+.pres-cfg-fields{display:grid;gap:8px}.pres-cfg-fields[hidden]{display:none}.pres-cfg-fields input{width:100%;min-width:0}.content input[inputmode="decimal"],.content input[inputmode="numeric"]{font-variant-numeric:tabular-nums}
+
+/* Aviso flotante informativo: no intercepta pulsaciones ni altera las maniobras. */
+.connection-alert{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(88vw,365px);background:#164b39;color:#fff;border:1px solid #6b9b86;border-radius:20px;box-shadow:0 12px 40px #102e2766;padding:24px 18px 22px;text-align:center;pointer-events:none}
+.connection-alert[hidden]{display:none}
+.connection-alert-icon{display:grid;place-items:center;margin:0 auto 15px;width:44px;height:44px;color:#ffdd8f;border:4px solid #ffffff37;border-top-color:#ffdd8f;border-right-color:#ffdd8f;border-radius:50%;animation:r4gWaitSpin .9s linear infinite}
+.connection-alert.error .connection-alert-icon{animation:none;border-color:#ffdd8f;font-size:26px;font-weight:800}
+.connection-alert-title{display:block;color:#ffdd8f;font-size:clamp(18px,5vw,23px);line-height:1.24;font-weight:800;letter-spacing:.015em}
+.connection-alert-detail{display:block;color:#f0f7f3;font-size:14px;line-height:1.4;margin-top:9px}
+@keyframes r4gWaitSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.connection-alert-icon{animation:none}}
+
+.quantity-time-grid.two-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quantity-time-grid.two-columns .quantity-unit input{font-size:clamp(34px,11vw,48px);min-height:70px;max-width:170px}
+.quantity-time-grid.two-columns .quantity-label{font-size:15px}
+.quantity-unit{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:5px}
+.quantity-unit .quantity-label{font-size:13px;font-weight:650;margin:0}
+.quantity-unit input{width:100%;margin:0;min-height:54px;font-size:clamp(25px,8vw,36px);max-width:145px;border-radius:12px}
+.quantity-arrow{width:min(100%,100px);height:44px;min-height:44px;display:grid;place-items:center;line-height:1;font-size:28px;border-radius:10px;padding:0;color:#164b39;border-color:#c0d8c8;background:#e8f4ec}
+.quantity-arrow:disabled{opacity:.3}
+.quantity-unit[hidden]{display:none}
+.seconds-toggle{width:100%;margin-top:11px;background:transparent;color:var(--green);font-weight:650;font-size:13px;min-height:44px;border:1px solid var(--border);padding:8px}
+</style><style>.volume-progress{margin-top:8px;display:grid;gap:5px;text-align:left;font-size:12px;padding:8px;border:1px solid #b7c9be;border-radius:8px}.volume-progress small{font-size:11px}.volume-track{height:20px;background:#d4ded7;border-radius:9px;overflow:hidden}.volume-fill{height:100%;background:#25935b;transition:width .25s ease}select{font:inherit;padding:10px;border:1px solid #aeb9b1;border-radius:8px;width:100%;background:var(--card,#fff);color:inherit}
+/* Selector original Riego 4G y preferencias de lectura */
+.quantity-picker{margin:12px 0 16px}
+.quantity-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.quantity-tab{min-height:48px;font-weight:700;color:var(--green);background:#eff6f1;border:1px solid #bdd4c6;border-radius:10px;padding:8px 4px}
+.quantity-tab[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.quantity-pane{border:1px solid var(--border);border-radius:11px;background:#f7faf8;padding:12px}
+.quantity-time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.quantity-unit{min-width:0;text-align:center}
+.quantity-label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
+.quantity-unit input,.quantity-volume-input input{font-size:clamp(23px,7vw,32px);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;padding:9px 3px;min-height:59px}
+.quantity-unit input[readonly]{background:#e8eee9;color:#65736d}
+.quantity-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}
+.quantity-step{font-size:24px;min-height:44px;background:#e5f1e9;color:#164b39;font-weight:700;padding:4px;line-height:1;border-color:#aacbb7;border-radius:8px}
+.quantity-volume{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px;align-items:center}
+.quantity-volume-input{display:flex;align-items:center;gap:5px;min-width:0;background:#fff;border:1px solid #aebfb4;border-radius:9px;padding-right:8px}
+.quantity-volume-input input{min-width:0;border:0;background:transparent;padding:9px 4px;font-size:clamp(18px,6vw,27px)}
+.quantity-suffix{font-weight:650;color:var(--green);flex:none}
+.quantity-pulse-hint{display:block;margin-top:8px;font-weight:650;color:var(--green);text-align:center}
+.quantity-pane .pressure-detail{margin-top:9px;display:block;line-height:1.35}
+.saved-reading{color:#76551e;background:#fff3d4;border-radius:7px;padding:8px;margin:7px 0 0;display:block;font-size:12px;line-height:1.35}
+.view-prefs{width:100%;margin-top:10px;min-height:44px;background:#f1f7f3;color:var(--green);font-weight:650}
+.view-switch{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin:9px 0;background:#f9fbf9}
+.view-switch button{min-width:94px;font-weight:650;border:1px solid #96bba7;color:var(--green);background:white}
+.view-switch button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.connection-time{font-size:12px;color:var(--muted);margin:7px 0;line-height:1.35}
+@media(max-width:350px){.quantity-pane{padding:9px}.quantity-time-grid{gap:5px}.quantity-steps{gap:3px}.quantity-volume{gap:5px}.quantity-unit input{font-size:23px}}
+
+/* R2.12: barras descendentes de tiempo y volumen. */
+.volume-progress{padding:8px 0;border:0;border-top:1px solid var(--border);border-radius:0;margin-top:3px;grid-template-columns:minmax(0,1fr);gap:5px}
+.volume-progress .progress-value{font-size:clamp(17px,4.7vw,23px);line-height:1.15;overflow-wrap:anywhere;color:var(--green);font-variant-numeric:tabular-nums}
+.volume-track{width:100%;height:20px;border-radius:10px}
+.volume-fill{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.volume-fill{transition:none}}
+</style></head><body>
+<header class="top"><div class="top-main"><button id="general" aria-label="Menú general" title="Menú general">☰</button><span class="brand">🌱 Riego 4G</span><div class="top-actions"><button class="device-menu" id="individual" aria-label="Menú del programador" title="Menú del programador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-7.5 7.5a2.1 2.1 0 0 1-3-3l7.5-7.5a6 6 0 0 1 7.9-7.9z"/></svg></button><button id="info" aria-label="Información" title="Información">ⓘ</button></div></div></header>
+<div class="demo">BANCO REAL R2.12 · R19A · SOLO PRUEBAS SIN AGUA</div>
+<main class="wrap" id="main"><section id="stopPanel" aria-label="Parada general"><button id="stopRiego" type="button" class="danger wide" style="width:100%;font-weight:750;min-height:54px;margin-bottom:6px;touch-action:manipulation">PARAR RIEGO</button><div id="stopFeedback" class="bank-note" role="status" aria-live="polite">Parada no solicitada.</div><small>Cierre general ordenado; conserva los programas futuros.</small></section><div id="liveContent"></div><div id="eventNote" class="bank-note" role="status" aria-live="polite" hidden></div><div id="connectionNote" class="bank-note"></div><small style="display:block;color:var(--muted);font-size:12px">Estados ordenados por LilyGO; posición física no medida.</small></main>
+<footer class="footer" id="footer"></footer><div class="overlay" id="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panelhead"><button class="back" id="back" type="button" aria-label="Atrás">‹ Atrás</button><h2 id="modalTitle"></h2><button class="close" aria-label="Volver a la pantalla principal" id="close">×</button></div><div id="content"></div></section></div><div class="toast" id="toast" role="status" hidden></div>
+<div id="connectionAlert" class="connection-alert" role="status" aria-live="polite" aria-atomic="true"><span id="connectionAlertIcon" class="connection-alert-icon" aria-hidden="true"></span><strong id="connectionAlertTitle" class="connection-alert-title">CONECTANDO CON TU PROGRAMADOR…</strong><span id="connectionAlertDetail" class="connection-alert-detail">Un momento, estamos comprobando la conexión.</span></div>
+<script id="mqttLib" async src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js"></script>
+<script>
+function valveSVG(d,s,i){if(isMotor(s))return equipmentSVG(s);const wrap=el('span');const state=s.state||'unknown',key=d.id+'_'+i,anim=animateValve.get(key)||'';animateValve.delete(key);const metal='metal_'+i;
+wrap.innerHTML=`<svg viewBox="0 0 170 142" aria-hidden="true"><defs><linearGradient id="${metal}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e1e5e7"/><stop offset="45%" stop-color="#9aa5aa"/><stop offset="100%" stop-color="#58676e"/></linearGradient></defs><rect x="4" y="76" width="162" height="27" rx="5" fill="url(#${metal})"/><path d="M37 69H48V110H37Z M122 69H133V110H122Z" fill="#75858c" stroke="#52636b"/><rect x="47" y="64" width="76" height="51" rx="15" fill="url(#${metal})" stroke="#63737a"/><circle cx="85" cy="89" r="20" fill="#677a81" stroke="#aab5b9" stroke-width="3"/><rect x="78" y="46" width="14" height="43" rx="3" fill="#829096"/><g class="lever ${state} ${anim}"><rect x="67" y="39" width="80" height="18" rx="8" stroke="#41564d" stroke-width="1"/><rect x="73" y="42" width="66" height="4" rx="2" fill="#fff" opacity=".23"/><circle cx="85" cy="48" r="5" fill="#d9dedf" stroke="#75858c"/></g>${state==='open'?'<path d="M8 89H29 M141 89H161 M20 83L29 89L20 95 M152 83L161 89L152 95" stroke="#3ed9b3" stroke-width="3" stroke-linecap="round" fill="none"/>':''}${state==='unknown'?'<text x="85" y="132" text-anchor="middle" fill="#65736d" font-size="12">Sin confirmar</text>':''}</svg>`;return wrap.firstElementChild;}
+
+
+const $=id=>document.getElementById(id), el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}, add=(p,...n)=>{p.append(...n);return p}, button=(txt,fn,cls)=>{let b=el('button',txt,cls);b.type='button';b.onclick=fn;return b};
+const base='riego/banco/1304539d07dd1e98/p01', animateValve=new Map(),d={id:'p01'}, isMotor=()=>false;
+let client=null, subscribed=false, last=0, actual=null, previous=null, pending=null, expanded=true, message='Cargando comunicaciones…', timer=null, stopMessage='Parada no solicitada.', stopState='idle', lastFresh=null, eventMessage='';
+const fresh=()=>subscribed&&client?.connected===true&&document.hidden!==true&&!needFreshRead&&last>0&&Date.now()-last>=0&&Date.now()-last<15000;
+// Presentación inmediata y última lectura informativa. Nunca recupera "actual", "last" ni códigos.
+const sampleKey='r4g_ultima_lectura_'+base;
+let sample=null,sampleSavedAt=0,needFreshRead=true;
+const isReadingNumber=(n,max=Number.MAX_SAFE_INTEGER)=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=max;
+try{
+ const s=JSON.parse(localStorage.getItem(sampleKey)||'null');
+ if(s&&Number.isSafeInteger(s.at)&&s.at>0&&s.at<=Date.now()&&Date.now()-s.at<=86400000){
+  sample={at:s.at,bar:isReadingNumber(s.bar,10)?s.bar:null,q:isReadingNumber(s.q)?s.q:null,total:isReadingNumber(s.total)?s.total:null};
+ }
+}catch{}
+function persistSample(force=false){
+ if(!sample||(!force&&sampleSavedAt>0&&Date.now()-sampleSavedAt<10000))return;
+ try{localStorage.setItem(sampleKey,JSON.stringify(sample));sampleSavedAt=Date.now();}catch{}
+}
+function recordSample(next){
+ const p=next.pressure,f=next.flow;
+ sample={at:Date.now(),bar:p?.status==='OK'&&isReadingNumber(p.bar,10)?p.bar:null,q:f?.status==='OK'&&isReadingNumber(f.q)?f.q:null,total:f&&f.status!=='ERROR'&&isReadingNumber(f.total)?f.total:null};
+ persistSample();
+}
+function recentSample(){return sample&&Date.now()-sample.at>=0&&Date.now()-sample.at<=86400000?sample:null;}
+function sampleTime(){const s=recentSample();return s?new Date(s.at).toLocaleString('es-ES'):'';}
+const elapsedClock=()=>typeof performance!=='undefined'&&typeof performance.now==='function'?performance.now():Date.now();
+let clockStart=elapsedClock(),libReadyAt=0,subAt=0,firstReplyAt=0,connectionPhase='Cargando comunicaciones…';
+let firstConnectionMeasured=null;
+function statusText(){return fresh()?'LilyGO responde':connectionPhase;}
+function markFirstReply(){
+ if(firstConnectionMeasured||!subAt)return;
+ firstReplyAt=elapsedClock();
+ firstConnectionMeasured={total:Math.max(0,firstReplyAt-clockStart),library:Math.max(0,libReadyAt-clockStart),mqtt:Math.max(0,subAt-libReadyAt),device:Math.max(0,firstReplyAt-subAt)};
+}
+const elapsedFmt=n=>(n/1000).toLocaleString('es-ES',{maximumFractionDigits:1,minimumFractionDigits:1})+' s';
+function connectTiming(){
+ if(!firstConnectionMeasured)return 'Esperando primera respuesta confirmada.';
+ const m=firstConnectionMeasured;
+ return 'Primera conexión: '+elapsedFmt(m.total)+' · Librería '+elapsedFmt(m.library)+' · MQTT '+elapsedFmt(m.mqtt)+' · LilyGO '+elapsedFmt(m.device);
+}
+function startWhenReady(){
+ if(window.mqtt){start();return;}
+ const lib=$('mqttLib');
+ let failed=false;
+ const failure=()=>{if(client||failed)return;failed=true;connectionPhase='Sin comunicaciones MQTT';message='No se pudo cargar MQTT.js. Comprueba Internet y recarga.';render();};
+ if(lib){
+  lib.addEventListener('load',()=>{if(window.mqtt&&!client)start();else failure();},{once:true});
+  lib.addEventListener('error',failure,{once:true});
+ }
+ setTimeout(()=>{if(!client&&!window.mqtt)failure();},12000);
+}
+function resumeReads(){
+ // La app puede haber estado suspendida: los estados anteriores no autorizan maniobras.
+ last=0;needFreshRead=true;
+ if(pending?.action==='ESTADO')pending=null;
+ if(subscribed&&client?.connected){
+  connectionPhase='Consultando LilyGO…';message='Actualizando el estado al volver.';
+  render();if(!pending)request('ESTADO');
+ }else{connectionPhase='Reconectando MQTT…';render();}
+}
+
+
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');
+function metric(p,k,v){let r=el('div',undefined,'metric');add(r,el('span',k),el('strong',v));p.append(r)}
+function panel(title,content){$('modalTitle').textContent=title;$('content').replaceChildren(content);$('overlay').hidden=false;}
+function close(){qAvisoCancel();if(pending?.action==='CONFIG_AVISOS_CAUDAL')pending=null;if(pending?.action==='CONFIG_PRESION')pending=null;avisoCancel();if(pending?.action===histAction)pending=null;histCancelQueue();$('overlay').hidden=true;$('content').replaceChildren()}
+$('close').onclick=close;$('back').onclick=close;$('overlay').onclick=e=>{if(e.target===$('overlay'))close()};
+function info(){let p=el('div',undefined,'content');p.append(el('p','Solo banco de trabajo, sin agua ni bomba. Presión de prueba por divisor; no conectar el sensor de 24 V sin protección. El broker es público; no usar en campo.'),el('p','La parada solicita el cierre de todas las salidas y conserva los programas futuros. El cierre automático depende de la LilyGO. La posición física no se mide.'),el('p','Esta pantalla consulta L1 a L4 y permite solicitar la parada general. L4 es la maestra provisional. Apertura de L1–L3 con código de un solo uso del monitor serie (ARMAR). Solo un sector a la vez. Los estados no son mediciones de posición física.'));panel('Prueba real R2.12 · R19A',p)}
+$('general').onclick=info;$('individual').onclick=()=>{let p=el('div',undefined,'content');p.append(el('p','Estado de L1 a L4 y parada general del riego. Aperturas de L1–L3 autorizadas localmente; L4 automática.'),button('Programas',openPrograms,'primary wide'),button('Historial',openHistory,'primary wide'),button('Avisos de presión',openAvisos,'primary wide'),button('Avisos de caudal',openQAvisos,'primary wide'),button('Lecturas visibles',vistaSensoresMenu,'primary wide'),button('Configuración del caudalímetro',openFlowConfig,'primary wide'),button('Consultar estado',()=>{close();request('ESTADO')},'primary wide'),button('PARAR RIEGO',()=>{close();request('CERRAR')},'danger wide'));panel('Menú del programador',p)};$('info').onclick=info;
+let timeView=null;
+function fmtTimeR212(ms){
+ const s=Math.max(0,Math.ceil(ms/1000)), pad=n=>String(n).padStart(2,'0');
+ return pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
+}
+function makeProgressR212(block,pct,label) {
+ const track=el('div',undefined,'volume-track'),bar=el('div',undefined,'volume-fill');
+ track.setAttribute('role','progressbar');track.setAttribute('aria-label',label);
+ track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');
+ setProgressR212(track,bar,pct);track.append(bar);block.append(track);return {track,bar};
+}
+function setProgressR212(track,bar,pct){
+ const value=Math.max(0,Math.min(100,pct));
+ bar.style.width=value+'%';track.setAttribute('aria-valuenow',String(Math.round(value)));
+}
+function updateTimeR212(){
+ const view=timeView,t=actual?.time;if(!view||!fresh()||!t||view.session!==t.session)return;
+ const age=Math.max(0,Date.now()-last);
+ // Interpolacion visual de corta duracion, nunca gobierna el cierre.
+ const remaining=t.phase==='ACTIVO'?Math.max(0,t.remaining-Math.min(age,6000)):t.remaining;
+ view.value.textContent=fmtTimeR212(remaining);
+ view.detail.textContent=t.phase==='ARRANQUE'?'Preparando riego':t.phase==='CERRANDO'?'Cierre en curso':age>6000?'Esperando actualización':remaining===0?'Verificando cierre':'Tiempo restante';
+ setProgressR212(view.track,view.bar,100*remaining/t.total);
+}
+function renderTimeR212(card,i){
+ const t=fresh()?actual?.time:null;
+ if(!t||t.phase==='NINGUNO'||t.sector!==i+1)return false;
+ const block=el('div',undefined,'volume-progress time-progress');
+ const value=el('strong',fmtTimeR212(t.remaining),'progress-value'),detail=el('small','Tiempo restante');
+ add(block,el('strong','Riego por tiempo'),value,detail);
+ const {track,bar}=makeProgressR212(block,100*t.remaining/t.total,'Tiempo restante');
+ card.append(block);timeView={session:t.session,value,detail,track,bar};updateTimeR212();return true;
+}
+function render(){timeView=null;const m=$('liveContent');m.replaceChildren();let b=el('details',undefined,'supervision');b.open=expanded;b.ontoggle=()=>{if(b.isConnected)expanded=b.open};let h=el('summary'),hd=el('span',undefined,'status-heading'),sub=el('span',undefined,'status-sub');add(sub,el('span','4V-L','status-model'),el('span',undefined,'status-dot'+(fresh()?'':' bad')),el('span',statusText()));add(hd,el('span','Las Gallegas · Banco','status-title'),sub);let tog=el('span',undefined,'status-toggle');tog.innerHTML='<svg class="status-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><svg class="status-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 9 7 7 7-7"/></svg>';add(h,hd,tog);b.append(h);metric(b,'Última apertura ordenada',fresh()&&actual?.lastOpen&&actual.lastOpen!=='-'?actual.lastOpen:'Sin lectura actual');metric(b,'Hora RTC',fresh()&&actual?.rtc&&actual.rtc!=='-'?actual.rtc:'Sin lectura actual');metric(b,'Última respuesta',fresh()?new Date(last).toLocaleTimeString('es-ES'):recentSample()?sampleTime()+' · anterior':'Pendiente');metric(b,'Modelo','Riego4G 4V-L');
+const p=fresh()?actual?.pressure:null;
+const sensor=el('div',undefined,'pressure-box');add(sensor,el('div','PRESIÓN · PRUEBA DE BANCO','pressure-label'),el('strong',p?.status==='OK'?p.bar.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' bar':'— bar','pressure-value'),el('small',!fresh()?'Sin respuesta reciente':!p?'Sin lectura de presión':p.status==='INVALIDA'?'Señal no válida · revisar sensor':p.status==='FUERA_NOMINAL'?'Señal fuera del rango nominal':'Lectura recibida de la LilyGO','pressure-detail'));if(!fresh()&&recentSample()?.bar!==null&&recentSample())sensor.append(el('small','Anterior: '+histNum(sample.bar,2)+' bar · '+sampleTime()+' · no actual','saved-reading'));if(vistaSensores.presion)b.append(sensor);
+const f=fresh()?actual?.flow:null;
+const flow=el('div',undefined,'pressure-box');const fmt=(n,d=2)=>n.toLocaleString('es-ES',{maximumFractionDigits:d});
+add(flow,el('div','CAUDAL · PRUEBA DE BANCO','pressure-label'),el('strong',f?.status==='OK'?fmt(f.q)+' m³/h':'— m³/h','pressure-value'),el('small',!fresh()?'Sin respuesta reciente':!f?'Sin lectura de caudal':f.status==='ERROR'?'Error de contador':f.status==='ESPERA'?'Esperando dos pulsos':f.status==='SIN_PULSOS'?'Sin pulsos recientes · caudal desconocido':'Última estimación entre pulsos','pressure-detail'),el('div',f&&f.status!=='ERROR'?'Volumen de banco: '+histNum(f.total,3)+' m³':'Volumen de banco: —'),el('small',f&&f.status!=='ERROR'?f.pulses+' pulsos · '+histNum(f.litros,6)+' L/pulso · totalizador persistente':'','pressure-detail'));if(!fresh()&&recentSample()&&(sample.q!==null||sample.total!==null))flow.append(el('small','Anterior: '+(sample.q===null?'caudal sin dato':fmt(sample.q)+' m³/h')+(sample.total===null?'':' · '+histNum(sample.total,3)+' m³ acumulados')+' · '+sampleTime()+' · no actual','saved-reading'));if(vistaSensores.caudal)b.append(flow);if(firstConnectionMeasured)b.append(el('small',connectTiming(),'connection-time'));b.append(button('Lecturas visibles',vistaSensoresMenu,'view-prefs'));m.append(b);
+const grid=el('div',undefined,'valve-grid');for(let i=0;i<4;i++){let state=fresh()?(actual?.states[i]||'unknown'):'unknown',card=el('article',undefined,'valve-card bank-card '+state),top=el('div',undefined,'valve-top'),n=el('div',undefined,'valve-name');add(n,el('strong',i===3?'Maestra':'Sector '+(i+1)),el('small','L'+(i+1)));let g=button('⚙',()=>openSectorSettings(i),'gear');g.disabled=i===3;g.setAttribute('aria-label',i===3?'Maestra automática':'Configurar sector '+(i+1));add(top,n,g);card.append(top);let v=button('',()=>{},'valve-handle');v.append(valveSVG(d,{state},i));v.disabled=true;card.append(v);card.append(el('div',state==='open'?'ABIERTA':state==='closed'?'CERRADA':'ESTADO DESCONOCIDO','valve-status'));let a=button(i===3?'Automática':state==='open'?'Cerrar':'Abrir',()=>sectorDialog(i),'valve-action '+(state==='open'?'close-action':'open-action'));a.disabled=i===3||!fresh()||state==='unknown'||(state==='open'?actual.manual!==i+1:!actual.states.every(v=>v==='closed'));a.dataset.sector=i;card.append(a);const hasTime=renderTimeR212(card,i);const r=fresh()?actual?.volume:null;if(!hasTime&&r&&r.state!=='NINGUNO'&&r.sector===i+1&&!(r.state==='FIN'&&actual?.time&&actual.time.phase!=='NINGUNO')){const block=el('div',undefined,'volume-progress');const target=r.target*r.liters/1000,done=r.used*r.liters/1000,remaining=Math.max(0,target-done),pct=Math.max(0,100*(r.target-r.used)/r.target);const reasons={OBJETIVO:'Objetivo alcanzado',MANUAL:'Riego detenido manualmente',BATERIA:'Batería baja',LIMITE:'Límite máximo de tiempo',SIN_PULSOS:'Ausencia de pulsos',FALLO:'Fallo de contador o maniobra'};add(block,el('strong',r.state==='ACTIVO'?'Riego por volumen':r.state==='CERRANDO'?'Cierre en curso':'Último riego por volumen'),el('strong',histNum(remaining,9)+' m³','progress-value'),el('small',r.state==='FIN'?'Volumen pendiente al finalizar':'Volumen restante'),el('small',histNum(done,9)+' / '+histNum(target,9)+' m³ contabilizados'));if(r.state!=='FIN')makeProgressR212(block,pct,'Volumen restante');if(r.state==='FIN')block.append(el('small',reasons[r.reason]+' · posición física no medida'));card.append(block);}if(!fresh())card.append(el('small','Sin respuesta reciente'));grid.append(card)}m.append(grid);renderFeedback();lastFresh=fresh();}
+
+function renderConnectionAlert(){
+ const alert=$('connectionAlert'),title=$('connectionAlertTitle'),detail=$('connectionAlertDetail'),icon=$('connectionAlertIcon');
+ if(!alert||!title||!detail||!icon)return;
+ if(fresh()||document.hidden===true){alert.hidden=true;return;}
+ let heading='CONECTANDO CON TU PROGRAMADOR…',explanation='Un momento, estamos comprobando la conexión.',error=false;
+ if(connectionPhase==='Sin comunicaciones MQTT'||connectionPhase==='Error de suscripción'){
+  heading='NO SE HA PODIDO CONECTAR';explanation='Comprueba Internet y vuelve a abrir la aplicación.';error=true;
+ }else if(message.startsWith('Sin respuesta a la consulta')||message.startsWith('Maniobra sin confirmar')){
+  heading='SIN RESPUESTA DEL PROGRAMADOR';explanation='Comprobando de nuevo la conexión. Las lecturas aún no están confirmadas.';
+ }else if(connectionPhase==='Reconectando MQTT…'||connectionPhase==='Error de conexión MQTT'){
+  heading='RECUPERANDO CONEXIÓN…';explanation='Un momento, estamos intentando volver a conectar.';
+ }else if(subscribed&&client?.connected){
+  heading='ACTUALIZANDO TU PROGRAMADOR…';explanation='Esperando una respuesta actual de la LilyGO.';
+ }
+ const cls='connection-alert'+(error?' error':'');
+ if(alert.className!==cls)alert.className=cls;
+ if(title.textContent!==heading)title.textContent=heading;
+ if(detail.textContent!==explanation)detail.textContent=explanation;
+ const mark=error?'!':'';
+ if(icon.textContent!==mark)icon.textContent=mark;
+ alert.hidden=false;
+}
+
+function renderFeedback(){ renderConnectionAlert();  $('connectionNote').textContent=message; $('eventNote').textContent=eventMessage; $('eventNote').hidden=!eventMessage; $('stopFeedback').textContent=stopMessage; $('stopRiego').textContent=stopState==='pending'?'PARADA ENVIADA…':'PARAR RIEGO'; $('stopRiego').setAttribute('aria-busy',String(stopState==='pending')); $('footer').textContent='Prueba de banco · '+statusText(); }
+function setStop(state,txt){stopState=state;stopMessage=txt;renderFeedback();}
+// R2.12: selector compartido, sin modificar límites ni protocolo del banco.
+function quantityPicker(liters){
+ const validLiters=Number.isFinite(liters)&&liters>0&&liters<=1000000;
+ const root=el('div',undefined,'quantity-picker');
+ let mode='time';
+ const tabs=el('div',undefined,'quantity-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Modo de riego');
+ const timePane=el('div',undefined,'quantity-pane'),volPane=el('div',undefined,'quantity-pane');
+ const timeTab=button('Por tiempo',()=>switchMode('time'),'quantity-tab'),volTab=button('Por volumen',()=>switchMode('volume'),'quantity-tab');
+ tabs.append(timeTab,volTab);
+ const timeFields=el('div',undefined,'quantity-time-grid two-columns');
+ const hours=el('input');hours.type='text';hours.value='00';hours.readOnly=true;hours.setAttribute('aria-label','Horas');hours.setAttribute('aria-readonly','true');
+ const mins=el('input'),secs=el('input');
+ let secondsToggle=null,secondsUnit=null,showSeconds=false;
+ function updateSecondsSummary(){if(secondsToggle){secondsToggle.textContent=(showSeconds?'Ocultar':'Mostrar')+' segundos de banco'+(!showSeconds&&Number(secs.value)!==0?' · '+secs.value+' s':'');secondsToggle.setAttribute('aria-expanded',String(showSeconds));}}
+ for(const [x,label,initial] of [[mins,'Minutos','01'],[secs,'Segundos','00']]){
+  x.type='text';x.inputMode='numeric';x.maxLength=2;x.value=initial;x.autocomplete='off';x.setAttribute('aria-label',label);
+  x.oninput=updateSecondsSummary;
+  x.onblur=()=>{if(/^\d{1,2}$/.test(x.value)&&Number(x.value)<=59)x.value=x.value.padStart(2,'0');updateSecondsSummary();};
+ }
+ function readSeconds(){
+  if(!/^\d{1,2}$/.test(mins.value)||!/^\d{1,2}$/.test(secs.value)||Number(mins.value)>59||Number(secs.value)>59)return NaN;
+  return Number(mins.value)*60+Number(secs.value);
+ }
+ function adjustTime(delta){
+  const n=readSeconds();if(!Number.isFinite(n))return;
+  const normalWholeMinutes=secondsToggle&&!showSeconds&&delta%60===0&&Number(secs.value)===0;
+  const total=Math.max(normalWholeMinutes?60:5,Math.min(300,n+delta));
+  mins.value=String(Math.floor(total/60)).padStart(2,'0');secs.value=String(total%60).padStart(2,'0');
+  updateSecondsSummary();
+ }
+ function unit(input,label,index){
+  const box=el('div',undefined,'quantity-unit');
+  const inc=button('▴',()=>{if(index!==0)adjustTime(index===1?60:1);},'quantity-arrow');
+  const dec=button('▾',()=>{if(index!==0)adjustTime(index===1?-60:-1);},'quantity-arrow');
+  const unitName=['una hora','un minuto','un segundo'][index];
+  inc.setAttribute('aria-label','Sumar '+unitName);dec.setAttribute('aria-label','Restar '+unitName);
+  inc.disabled=dec.disabled=index===0;
+  box.append(el('span',label,'quantity-label'),inc,input,dec);
+  return box;
+ }
+ timeFields.append(unit(hours,'Horas',0),unit(mins,'Minutos',1));
+ timePane.append(timeFields);
+ secondsUnit=unit(secs,'Segundos',2);secondsUnit.id='bankSecondsUnit';
+ secondsUnit.hidden=true;timeFields.append(secondsUnit);
+ try{showSeconds=localStorage.getItem('r4g_vista_segundos_banco')==='1';}catch{}
+ function applySecondsView(){timeFields.className='quantity-time-grid'+(showSeconds?'':' two-columns');secondsUnit.hidden=!showSeconds;updateSecondsSummary();}
+ secondsToggle=button('Mostrar segundos de banco',()=>{showSeconds=!showSeconds;try{localStorage.setItem('r4g_vista_segundos_banco',showSeconds?'1':'0');}catch{}applySecondsView();},'seconds-toggle');
+ secondsToggle.setAttribute('aria-controls','bankSecondsUnit');timePane.append(secondsToggle);applySecondsView();
+ const timeHint=el('small','Banco: máximo 5 minutos. Horas disponibles en la futura versión de campo.','pressure-detail');
+ timePane.append(timeHint);
+ const vol=el('input');vol.type='text';vol.inputMode='decimal';vol.maxLength=24;vol.autocomplete='off';vol.setAttribute('aria-label','Volumen solicitado (m³)');
+ const formatVolume=n=>n.toFixed(9).replace(/\.?0+$/,'');
+ vol.value=validLiters?formatVolume(3*liters/1000):'';vol.disabled=!validLiters;
+ const volLine=el('div',undefined,'quantity-volume');
+ const volBox=el('div',undefined,'quantity-volume-input');volBox.append(vol,el('span','m³','quantity-suffix'));
+ function adjustVolume(delta){
+  if(!validLiters)return;
+  const raw=vol.value.trim().replace(',','.'),p=Number(raw)*1000/liters;
+  if(!/^\d+(?:\.\d+)?$/.test(raw)||!Number.isFinite(p)||Math.abs(p-Math.round(p))>0.000001)return;
+  vol.value=formatVolume(Math.max(1,Math.min(1000,Math.round(p)+delta))*liters/1000);
+  updatePulseHint();
+ }
+ const vMinus=button('−',()=>adjustVolume(-1),'quantity-step'),vPlus=button('+',()=>adjustVolume(1),'quantity-step');vMinus.setAttribute('aria-label','Restar un pulso');vPlus.setAttribute('aria-label','Sumar un pulso');vMinus.disabled=vPlus.disabled=!validLiters;
+ volLine.append(vMinus,volBox,vPlus);
+ const pulseHint=el('small','','quantity-pulse-hint'),resolution=el('small',validLiters?'Cada paso equivale a '+histNum(liters/1000,9)+' m³. Máximo 1.000 pulsos, 300 s y protección por ausencia de pulsos de 120 s.':'Sin calibración reciente: no se puede iniciar por volumen.','pressure-detail');
+ function updatePulseHint(){const raw=vol.value.trim().replace(',','.'),p=Number(raw)*1000/liters;const good=validLiters&&/^\d+(?:\.\d+)?$/.test(raw)&&Number.isFinite(p)&&p>=0.999999&&p<=1000.000001&&Math.abs(p-Math.round(p))<=0.000001;pulseHint.textContent=good?Math.round(p)+(Math.round(p)===1?' pulso':' pulsos'):'Introduce un múltiplo del volumen por pulso.';}
+ vol.oninput=updatePulseHint;volPane.append(volLine,pulseHint,resolution);updatePulseHint();
+ function switchMode(next){mode=next;timePane.hidden=mode!=='time';volPane.hidden=mode!=='volume';timeTab.setAttribute('aria-pressed',String(mode==='time'));volTab.setAttribute('aria-pressed',String(mode==='volume'));}
+ root.append(tabs,timePane,volPane);switchMode('time');
+ return {root,mode:()=>mode,raw:()=>mode==='time'?String(readSeconds()):vol.value.trim().replace(',','.'),liters:validLiters?liters:null};
+}
+
+function sectorDialog(i){
+ if(i>2||!fresh())return;const state=actual.states[i];let p=el('div',undefined,'content');
+ if(state==='open'&&actual.manual===i+1){p.append(el('p','Cerrar este sector manual y su maestra.'),button('Cerrar sector '+(i+1),()=>{close();request('CERRAR_SECTOR',String(i+1))},'danger wide'));panel('Cerrar L'+(i+1),p);return;}
+ if(state!=='closed'||!actual.states.every(v=>v==='closed'))return;
+ const picker=quantityPicker(actual?.flow?.litros);
+ let c=el('input');c.type='text';c.maxLength=8;c.autocomplete='off';c.inputMode='numeric';c.pattern='[0-9]{8}';c.autocapitalize='off';c.spellcheck=false;c.placeholder='8 cifras del monitor serie';
+ let err=el('p','','notice');err.hidden=true;let submit=button('Abrir sector '+(i+1),()=>{const raw=picker.raw(),n=Number(raw),code=c.value.trim(),v=picker.mode()==='volume',l=actual?.flow?.litros,pulses=n*1000/l;
+ const valido=v?(/^\d+(?:\.\d+)?$/.test(raw)&&raw.length<=24&&Number.isFinite(pulses)&&pulses>=0.999999&&pulses<=1000.000001&&Math.abs(pulses-Math.round(pulses))<=0.000001&&actual?.volume!=null&&l===picker.liters):Number.isInteger(n)&&n>=5&&n<=300;
+ if(!fresh()||!actual.states.every(x=>x==='closed')||!valido||! /^[0-9]{8}$/.test(code)){err.hidden=false;err.textContent=v?'Revisa conexión, código ARMAR y volumen: debe ser múltiplo de los litros por pulso.':'Revisa conexión, salidas cerradas, duración 5–300 s y código de ARMAR.';return;}
+ if(request(v?'ABRIR_VOLUMEN':'ABRIR_SECTOR',String(i+1)+':'+(v?raw:n)+':'+code))close();else{err.hidden=false;err.textContent='Hay una maniobra pendiente o no hay conexión.';}},'primary wide');
+ p.append(el('p','Solo banco. Escribe ARMAR en el monitor serie y copia el código. Válvula primero, maestra 5 s después.'),picker.root,el('label','Código de un solo uso','formlabel'),c,err,submit);panel('Abrir L'+(i+1),p);
+}
+function request(action,arg=''){
+ if(!['ESTADO','CERRAR','ABRIR_SECTOR','ABRIR_VOLUMEN','CERRAR_SECTOR'].includes(action))return false;
+ if(!subscribed||!client?.connected){if(action==='CERRAR')setStop('failed','Parada NO enviada: usa PARAR RIEGO en serie.');return false;}
+ if(['ABRIR_SECTOR','ABRIR_VOLUMEN'].includes(action)&&(!fresh()||!actual.states.every(v=>v==='closed')))return false;
+ if(action==='CERRAR_SECTOR'&&(!fresh()||actual.manual!==Number(arg)))return false;
+ if(pending&&action!=='CERRAR'&&(pending.action!=='ESTADO'||action==='ESTADO'))return false;
+ if(action==='CERRAR'&&pending?.action==='CERRAR')return false;
+ if(action==='CERRAR'&&qAvisoAlive()){qAvisoCancel();qAvisoNotice('Consulta interrumpida por parada prioritaria. Pulsa Actualizar.');}if(action==='CERRAR'&&qCfgAlive())qCfgMessage('Parada prioritaria. Actualiza los ajustes antes de repetir; una escritura anterior podría haberse guardado.');if(action==='CERRAR'&&avisoAlive()){avisoCancel();avisoNotice('Consulta interrumpida por parada prioritaria. Pulsa Actualizar.');}if(action==='CERRAR'&&histExportLoading()){histExportFail('Preparación interrumpida por parada prioritaria.');histRender();}if(action==='CERRAR'&&pending?.action===histAction){histQueued=0;histNotice('Consulta interrumpida por parada prioritaria.');}if(action==='CERRAR'&&pending&&flowConfigActions.includes(pending.action))flowMessage('Consulta de nuevo: parada prioritaria.');if(action==='CERRAR'&&pending&&progActions.includes(pending.action))showProgMessage('Consulta de nuevo: parada prioritaria.');if(action==='CERRAR'&&presCfgAlive())presCfgMessage('Parada prioritaria. Actualiza los ajustes antes de repetir; una escritura anterior podría haberse guardado.');const id=uid();pending={id,action,at:Date.now(),arg:arg};
+ if(action==='CERRAR')setStop('pending','Enviando orden de parada. Esperando confirmación…');else if(action!=='ESTADO')message='Maniobra enviada; esperando confirmación…';renderFeedback();
+ client.publish(base+'/cmd',(action==='ESTADO'?'ESTADO_VOLUMEN_R13':action)+':'+id+(action==='ESTADO'?':TIEMPO_R19A':arg?':'+arg:''),{qos:0,retain:false},err=>{if(err&&pending?.id===id){pending=null;if(action==='CERRAR')setStop('failed','Parada sin confirmar. Usa PARAR RIEGO en serie.');else if(action!=='ESTADO'){last=0;message='Maniobra sin confirmar; consulta estado antes de repetir.';}render()}});return true;
+}
+
+function decodeR9(payload,id){const a=payload.split('|');if(![10,12,17,23,29].includes(a.length)||a[0]!=='R4G9B'||! /^[0-3]$/.test(a[9])||a[1]!==id||!['OK','ERROR_MCP','BLOQUEADO'].includes(a[2])||!a.slice(3,7).every(v=>['OPEN','CLOSED','UNKNOWN'].includes(v)))return null;let pressure=null;if(a.length>=12){if(a[10]==='OK'&&/^\d{1,2}\.\d{3}$/.test(a[11])&&Number(a[11])<=10){pressure={status:'OK',bar:Number(a[11])};}else if(['INVALIDA','FUERA_NOMINAL'].includes(a[10])&&a[11]==='-'){pressure={status:a[10],bar:null};}}let flow=null;if(a.length>=17){const status=a[12];const num=v=>/^\d+\.\d+$/.test(v)&&Number.isFinite(Number(v));if(status==='ERROR'&&a.slice(13,17).every(v=>v==='-'))flow={status};else if(['OK','ESPERA','SIN_PULSOS'].includes(status)&&num(a[13])&&num(a[15])&&Number(a[15])>0&&/^\d+$/.test(a[16])&&((status==='OK'&&num(a[14]))||(status!=='OK'&&a[14]==='-')))flow={status,total:Number(a[13]),q:status==='OK'?Number(a[14]):null,litros:Number(a[15]),pulses:a[16]};}let volume=null;if(a.length>=23){const [state,sector,target,used,liters,reason]=a.slice(17,23);if(state==='NINGUNO'&&sector==='0'&&target==='0'&&used==='0'&&liters==='-'&&reason==='NINGUNO')volume={state};else if(['ACTIVO','CERRANDO','FIN'].includes(state)&&/^[1-3]$/.test(sector)&&/^\d+$/.test(target)&&/^\d+$/.test(used)&&Number(target)>=1&&Number(target)<=1000&&Number.isSafeInteger(Number(used))&&/^\d+\.\d+$/.test(liters)&&Number(liters)>0&&Number(liters)<=1000000&&((state==='FIN'&&['OBJETIVO','MANUAL','BATERIA','LIMITE','SIN_PULSOS','FALLO'].includes(reason))||(state!=='FIN'&&reason==='NINGUNO')))volume={state,sector:Number(sector),target:Number(target),used:Number(used),liters:Number(liters),reason};else return null;}let time=null;
+if(a.length===29){
+ const [marker,phase,sector,total,remaining,session]=a.slice(23);
+ const validInt=s=>/^\d+$/.test(s)&&Number.isSafeInteger(Number(s));
+ if(marker!=='T19'||![sector,total,remaining,session].every(validInt))return null;
+ const n=Number(sector),t=Number(total),r=Number(remaining),sid=Number(session);
+ if(phase==='NINGUNO'&&n===0&&t===0&&r===0&&sid===0)time={phase};
+ else if(['ARRANQUE','ACTIVO','CERRANDO'].includes(phase)&&n>=1&&n<=3&&t>=5000&&t<=300000&&t%1000===0&&r>=0&&r<=t&&sid>=1&&sid<=4294967295&&a[2]==='OK'&&a[n+2]==='OPEN'&&(phase!=='ARRANQUE'||r===t)&&(phase!=='CERRANDO'||r===0)&&!['ACTIVO','CERRANDO'].includes(volume?.state))time={phase,sector:n,total:t,remaining:r,session:sid};
+ else return null;
+}
+return {time,volume,result:a[2],states:a.slice(3,7).map(v=>v.toLowerCase()),rtc:a[7],lastOpen:a[8],manual:Number(a[9]),pressure,flow};}
+
+const progActions=['LISTA_PROGRAMAS','GUARDAR_PROGRAMA','BORRAR_PROGRAMA'];
+let progView=null,progData=null,progAt=0;
+const progReasons={OK:'Confirmado por LilyGO',CODIGO:'Código ARMAR PROGRAMA incorrecto o caducado',CADUCADO:'Orden fuera de plazo',ESTADO:'Revisa batería, RTC y salidas cerradas',RTC:'RTC no válido',NVS:'Memoria no disponible',CONTADOR:'Contador o calibración no válidos',VOLUMEN:'Volumen incompatible con los pulsos',OCUPADO:'Programa ocupado: borra primero',CONFLICTO:'Conflicto horario: programas anteriores conservados',FORMATO:'Datos no válidos',VACIO:'El programa ya no existe'};
+function decodePrograms(payload,id){const a=payload.split('|');if(a.length!==9||a[0]!=='R4G14P'||a[1]!==id||!Object.hasOwn(progReasons,a[2])||!/^\d+\.\d+$/.test(a[3])||!(Number(a[3])>0&&Number(a[3])<=1000000))return null;const rows=[];for(let i=5;i<9;i++){if(a[i]==='-'){rows.push(null);continue;}if(!/^\d+(,\d+){6}$/.test(a[i]))return null;const [mode,sector,master,days,date,seconds,pulses]=a[i].split(',').map(Number);if(![1,2].includes(mode)||sector<1||sector>3||master>1||seconds<5||seconds>300||pulses>1000||(pulses&&seconds!==300)||(mode===1?(days!==0||date<1735689600||date>4102444799):(days<1||days>127||date>=86400)))return null;rows.push({mode,sector,master,days,date,seconds,pulses});}return {result:a[2],liters:Number(a[3]),rtc:a[4],rows};}
+function progAlive(){return progView?.isConnected&&!$('overlay').hidden;}
+function progSend(action,arg=''){if(!fresh()||!subscribed||!client?.connected||pending&&pending.action!=='ESTADO')return false;const id=uid();pending={id,action,at:Date.now(),arg};client.publish(base+'/cmd',action+':'+id+(arg?':'+arg:''),{qos:0,retain:false},err=>{if(err&&pending?.id===id){pending=null;progData=null;showProgMessage('Envío no confirmado. Consulta de nuevo antes de repetir.')}});return true;}
+function showProgMessage(msg){if(progAlive()){progView.replaceChildren(el('p',msg,'notice'),button('Consultar programas',openPrograms,'primary wide'));}}
+function openPrograms(){progData=null;progView=el('div',undefined,'content');panel('Programas',progView);showProgMessage('Consultando programas de la LilyGO…');if(!progSend('LISTA_PROGRAMAS'))showProgMessage('Sin conexión reciente o hay una orden pendiente.');}
+function showPrograms(data,action){if(!progAlive())return;progData=data;progAt=Date.now();const p=progView;p.replaceChildren();if(action!=='LISTA_PROGRAMAS'||data.result!=='OK')p.append(el('p',progReasons[data.result],'notice'));if(data.result==='NVS')return;const dayNames=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];p.append(el('small','Hora RTC: '+data.rtc+' · Cuatro programas de banco.'));data.rows.forEach((r,i)=>{let item=el('div',undefined,'listitem');item.append(el('strong','P'+(i+1)+(r?' · Sector '+r.sector:' · Libre')));if(r){const when=r.mode===1?new Date(r.date*1000).toISOString().slice(0,19).replace('T',' '):dayNames.filter((_,d)=>r.days&(1<<d)).join(', ')+' · '+String(Math.floor(r.date/3600)).padStart(2,'0')+':'+String(Math.floor(r.date/60)%60).padStart(2,'0');item.append(el('p',when),el('p',r.pulses?(r.pulses*data.liters/1000).toLocaleString('es-ES',{maximumFractionDigits:9})+' m³ · '+r.pulses+' pulsos':'Duración: '+r.seconds+' s'),el('small','Maestra '+(r.master?'sí':'no')+' · máximo '+r.seconds+' s'),button('Borrar',()=>programForm(i,true),'danger wide'));}else item.append(button('Añadir programa',()=>programForm(i,false),'primary wide'));p.append(item);});p.append(button('Actualizar',openPrograms,'wide'));}
+function programForm(i,del){const data=progData;if(!data||!fresh()||Date.now()-progAt>60000){openPrograms();return;}const p=progView;p.replaceChildren(el('strong',(del?'Borrar':'Nuevo')+' programa P'+(i+1)));const selectOf=(vals)=>{let s=el('select');for(const [v,t] of vals){let o=el('option',t);o.value=v;s.append(o);}return s;};const field=(label,node)=>p.append(el('label',label,'formlabel'),node);let sector=selectOf([['1','Sector 1'],['2','Sector 2'],['3','Sector 3']]),kind=selectOf([['once','Una vez'],['weekly','Semanal']]),min=el('input'),time=el('input'),days=el('div',undefined,'days'),dayInputs=[];min.type='number';min.min=1;min.max=30;min.value=2;time.type='time';time.value='08:00';const picker=quantityPicker(data.liters);let when=el('div');['D','L','M','X','J','V','S'].forEach((d,j)=>{let l=el('label',d),c=el('input');c.type='checkbox';c.checked=j===2;l.append(c);days.append(l);dayInputs.push(c)});const updateWhen=()=>{when.replaceChildren();if(kind.value==='once')when.append(el('label','Inicio dentro de (minutos, 1–30)','formlabel'),min);else when.append(el('label','Días de riego','formlabel'),days,el('label','Hora RTC','formlabel'),time);};if(!del){field('Sector',sector);field('Repetición',kind);p.append(when);p.append(picker.root);kind.onchange=updateWhen;updateWhen();}else p.append(el('p','Se borrará el programa guardado; no se modifican los demás.'));const code=el('input');code.type='text';code.inputMode='numeric';code.maxLength=8;code.autocomplete='off';field('Código de ARMAR PROGRAMA (monitor serie)',code);p.append(el('small','Solo banco. Código de un uso, válido 120 s. Salidas cerradas y batería desbloqueada.'));const err=el('p','','notice');err.hidden=true;p.append(err);p.append(button(del?'Confirmar borrado':'Guardar programa',()=>{const reject=m=>{err.hidden=false;err.textContent=m;};if(!fresh()||!actual.states.every(v=>v==='closed'))return reject('Revisa la conexión y las salidas cerradas.');if(!/^\d{8}$/.test(code.value.trim()))return reject('Introduce el código de ocho cifras.');let cmd=String(i+1);if(!del){let raw=picker.raw(),n=Number(raw),v=picker.mode()==='volume',pulses=n*1000/data.liters;if(v?(!/^\d+(?:\.\d+)?$/.test(raw)||raw.length>24||!Number.isFinite(pulses)||pulses<0.999999||pulses>1000.000001||Math.abs(pulses-Math.round(pulses))>0.000001):(!Number.isInteger(n)||n<5||n>300))return reject(v?'Introduce un múltiplo del volumen por pulso.':'Duración válida: 5–300 s.');if(kind.value==='once'){const m=Number(min.value);if(!Number.isInteger(m)||m<1||m>30)return reject('Inicio entre 1 y 30 minutos.');cmd='PROGRAMAR '+(v?'VOL ':'')+(i+1)+' '+sector.value+' '+m+' '+raw;}else{const mask=dayInputs.reduce((a,c,j)=>a+(c.checked?1<<j:0),0);if(!mask||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time.value))return reject('Selecciona días y hora válida.');cmd='SEMANAL '+(v?'VOL ':'')+(i+1)+' '+sector.value+' '+mask+' '+time.value+' '+raw;}}if(!progSend(del?'BORRAR_PROGRAMA':'GUARDAR_PROGRAMA',code.value.trim()+':'+cmd))return reject('No se pudo enviar. Consulta el estado.');showProgMessage('Orden enviada; esperando confirmación de la LilyGO…');},del?'danger wide':'primary wide'),button('Volver a consultar',openPrograms,'wide'));}
+
+
+const flowConfigActions=['CONFIG_CAUDAL','AJUSTAR_CAUDAL'];
+const flowConfigReasons={OK:'Confirmado por LilyGO',CODIGO:'Código ARMAR CAUDAL incorrecto o caducado',CADUCADO:'Orden fuera de plazo',ESTADO:'Revisa batería, RTC, MQTT y salidas cerradas',NVS:'Memoria o contador no disponible',PROGRAMAS:'Hay programas por volumen: borra antes de cambiar la calibración',FORMATO:'Formato no válido',RECHAZADO:'Ajuste rechazado; revisa el monitor serie'};
+let flowView=null;
+function flowAlive(){return flowView?.isConnected&&!$('overlay').hidden;}
+function flowMessage(msg){if(flowAlive())flowView.replaceChildren(el('p',msg,'notice'),button('Consultar configuración',openFlowConfig,'primary wide'));}
+function flowSend(action,arg=''){if(!fresh()||!subscribed||!client?.connected||pending&&pending.action!=='ESTADO')return false;const id=uid();pending={id,action,at:Date.now(),arg};client.publish(base+'/cmd',action+':'+id+(arg?':'+arg:''),{qos:0,retain:false},err=>{if(err&&pending?.id===id){pending=null;flowMessage('Envío no confirmado. Consulta antes de repetir.')}});return true;}
+function decodeFlowConfig(payload,id){const a=payload.split('|');if(a.length!==8||a[0]!=='R4G15C'||a[1]!==id||!Object.hasOwn(flowConfigReasons,a[2])||!/^\d+\.\d{6}$/.test(a[3])||Number(a[3])<0.000001||Number(a[3])>1000000||!/^\d+$/.test(a[4])||Number(a[4])<60||Number(a[4])>86400||!/^\d+\.\d{3}$/.test(a[5])||!Number.isFinite(Number(a[5]))||!/^\d+$/.test(a[6])||!['0','1'].includes(a[7]))return null;return {result:a[2],liters:Number(a[3]),wait:Number(a[4]),total:Number(a[5]),pulses:a[6],programs:a[7]==='1'};}
+function openFlowConfig(){flowView=el('div',undefined,'content');panel('Configuración del caudalímetro',flowView);flowMessage('Consultando ajustes reales de la LilyGO…');if(!flowSend('CONFIG_CAUDAL'))flowMessage('Sin conexión reciente o hay una orden pendiente.');}
+function showFlowConfig(data,action){if(!flowAlive())return;const p=flowView;p.replaceChildren(el('p',flowConfigReasons[data.result],'notice'));if(data.result==='NVS'){p.append(button('Actualizar',openFlowConfig,'wide'));return;}metric(p,'Totalizador protegido',data.total.toLocaleString('es-ES',{maximumFractionDigits:3})+' L');metric(p,'Pulsos acumulados',data.pulses);p.append(el('small','Detén el Bermad antes de modificar. Solo banco. Cada ajuste requiere un código ARMAR CAUDAL (120 s, un uso).'));if(data.programs)p.append(el('p','Hay programas por volumen guardados: calibración bloqueada.','notice'));const field=(label,value,type)=>{const box=el('div',undefined,'listitem'),inp=el('input');inp.type='text';inp.inputMode=type==='liters'?'decimal':'numeric';inp.value=String(value);const code=el('input');code.type='text';code.inputMode='numeric';code.maxLength=8;code.autocomplete='off';const err=el('p','','notice');err.hidden=true;box.append(el('label',label,'formlabel'),inp,el('small',type==='liters'?'0,000001–1.000.000 L/pulso; conserva el total anterior.':'60–86.400 s; espera efectiva: máximo entre este ajuste y dos periodos de pulso.'),el('label','Código ARMAR CAUDAL','formlabel'),code,err);const b=button('Guardar '+(type==='liters'?'litros por pulso':'espera'),()=>{const reject=m=>{err.hidden=false;err.textContent=m;};const v=inp.value.trim().replace(',','.'),n=Number(v);if(type==='liters'?(!/^\d+(?:\.\d{1,6})?$/.test(v)||!Number.isFinite(n)||n<0.000001||n>1000000):(!/^\d+$/.test(v)||!Number.isInteger(n)||n<60||n>86400))return reject('Valor fuera del rango permitido.');if(!/^\d{8}$/.test(code.value.trim()))return reject('Introduce el código de ocho cifras.');if(!fresh()||!actual.states.every(v=>v==='closed'))return reject('Revisa la conexión y las salidas cerradas.');if(!flowSend('AJUSTAR_CAUDAL',code.value.trim()+':CAUDAL '+(type==='liters'?'LITROS ':'ESPERA ')+v))return reject('No enviado. Consulta el estado.');flowMessage('Esperando confirmación de la LilyGO…');},'primary wide');if(type==='liters'&&data.programs){inp.disabled=true;code.disabled=true;b.disabled=true;}box.append(b);p.append(box);};field('Litros por pulso (L)',data.liters,'liters');field('Espera mínima sin pulsos (s)',data.wait,'wait');p.append(button('Actualizar',openFlowConfig,'wide'));}
+
+// R2.12: historial de solo lectura. El cursor es el ID del siguiente registro,
+// no un indice que pueda desplazarse al entrar un nuevo riego.
+const histAction='HISTORIAL_MQTT',histCapacity=32,histPageSize=4;
+const histResults={OK:'OK',NVS:'Memoria del historial no disponible.',FORMATO:'Consulta no válida.',CAMBIO:'El historial ha cambiado; vuelve a actualizar.',ERROR:'No se pudo transmitir la página.'};
+const histMotivos=['En curso / fin pendiente','Tiempo cumplido','Volumen alcanzado','Parada manual','Batería baja','Sin pulsos','Límite de tiempo','Contador o estado inválido','Fallo de maniobra','Reinicio'];
+let histView=null,histCache=null,histStatus='',histStale=false;
+// Un único turno de consulta de lectura; no adelanta ni repite órdenes de maniobra.
+let histQueued=null,histRetryBudget=0,histRetryWaiting=false;
+function decodeHistory(payload,id,cursor){
+ if(payload.length>512)return null;
+ const a=payload.split('|');
+ const uint=(x,max)=>typeof x==='string'&&/^\d+$/.test(x)&&Number.isSafeInteger(Number(x))&&Number(x)<=max;
+ const U32=4294967295, rtc=x=>uint(x,U32)&&(Number(x)===0||(Number(x)>=1735689600&&Number(x)<=4102444799));
+ if(a.length<9||a.length>9+histPageSize||a[0]!=='R4G16H'||a[1]!==id||!Object.prototype.hasOwnProperty.call(histResults,a[2])||
+    !uint(a[3],histCapacity)||a[4]!==String(histCapacity)||!uint(a[5],U32)||!uint(a[6],U32)||
+    !['0','1'].includes(a[7])||!['0','1'].includes(a[8]))return null;
+ const count=Number(a[3]),latest=Number(a[5]),next=Number(a[6]),rows=[],active=a[7]==='1',finPending=a[8]==='1';
+ if(a[2]!=='OK')return a.length===9&&next===0?{result:a[2],count,latest,next,active,finPending,rows}:null;
+ if(count>latest||(count===0)!==(latest===0)||a.length-9>count)return null;
+ let prev=null;
+ for(const raw of a.slice(9)){
+  const fields=raw.split(',');
+  if(fields.length!==15)return null;
+  const [rid,sector,origin,program,mode,target,start,end,duration,reason,closeState,opened,measured,pulses,liters]=fields;
+  if(!uint(rid,U32)||Number(rid)<1||Number(rid)>latest||latest-Number(rid)>=histCapacity||
+    (prev!==null&&Number(rid)>=prev)||!['1','2','3'].includes(sector)||!['1','2','3'].includes(origin)||
+    !uint(program,4)||(origin==='3'?!['1','2','3','4'].includes(program):program!=='0')||
+    !['1','2'].includes(mode)||!uint(target,1000)||(mode==='1'?(Number(target)<5||Number(target)>300):Number(target)<1)||
+    !rtc(start)||!rtc(end)||(Number(start)&&Number(end)&&Number(end)<Number(start))||
+    !uint(duration,U32)||!uint(reason,9)||!['0','1','2'].includes(closeState)||
+    !['0','1'].includes(opened)||!['0','1'].includes(measured)||
+    !uint(pulses,Number.MAX_SAFE_INTEGER)||!/^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(liters)||
+    !Number.isFinite(Number(liters))||Number(liters)<0.000001||Number(liters)>1000000)return null;
+  const unknown=Number(duration)===U32,r=Number(reason),closing=Number(closeState),m=measured==='1';
+  if(r===0){if(closing||Number(end)||!unknown||opened!=='0'||m||Number(pulses))return null;}
+  else if(r===9){if(!closing||Number(end)||!unknown||opened!=='0'||m||Number(pulses))return null;}
+  else if(!closing||unknown||(!m&&Number(pulses)))return null;
+  prev=Number(rid);
+  rows.push({id:prev,sector:Number(sector),origin:Number(origin),program:Number(program),mode:Number(mode),target:Number(target),
+    start:Number(start),end:Number(end),duration:unknown?null:Number(duration),reason:r,closeState:closing,opened:opened==='1',
+    measured:m,pulses:Number(pulses),liters:Number(liters)});
+ }
+ if(count>0&&!rows.length||rows.length&&rows[0].id!==(cursor||latest)||(!cursor&&next&&count<=rows.length)||
+    (next!==0&&(rows.length!==histPageSize||next>=prev||latest-next>=histCapacity)))return null;
+ return {result:'OK',count,latest,next,active,finPending,rows};
+}
+function histAlive(){return histView?.isConnected&&!$('overlay').hidden;}
+function histDate(n){if(!n)return 'Desconocida';const iso=new Date(n*1000).toISOString();return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)+' · '+iso.slice(11,19);}
+function histNum(n,d=3){return n.toLocaleString('es-ES',{maximumFractionDigits:d});}
+function histDuration(ms){
+ if(ms===null)return 'Sin dato';
+ const seconds=Math.round(ms/1000);
+ if(seconds<60)return seconds+' s';
+ const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;
+ return [h?h+' h':'',m?m+' min':'',s?s+' s':''].filter(Boolean).join(' ');
+}
+function histNotice(msg,stale=true){histStatus=msg;histStale=stale;histRender();}
+function histCancelQueue(){histQueued=null;histRetryWaiting=false;histRetryBudget=0;histExport=null;}
+function histSend(cursor){
+ if(!histAlive()||!subscribed||!client?.connected||pending)return false;
+ const id=uid();pending={id,action:histAction,at:Date.now(),arg:String(cursor)};
+ histStatus=cursor?'Consultando registros anteriores…':'Consultando historial de la LilyGO…';
+ if(!cursor&&histCache)histStale=true;
+ histRender();
+ client.publish(base+'/cmd',histAction+':'+id+':'+cursor,{qos:0,retain:false},err=>{
+  if(err&&pending?.id===id){pending=null;histQueryFailed('No se pudo enviar la consulta.');}
+ });
+ return true;
+}
+function histPump(){
+ if(!histAlive()){histCancelQueue();return;}
+ if(histQueued===null||pending||!subscribed||!client?.connected)return;
+ const cursor=histQueued;histQueued=null;
+ histSend(cursor);
+}
+function histAsk(cursor=0){
+ if(!histAlive()||pending?.action===histAction)return;
+ histRetryWaiting=false;histRetryBudget=1;histQueued=cursor;
+ // Si la lista completa se va a consultar de nuevo, la copia visible no es estado actual.
+ if(!cursor&&histCache)histStale=true;
+ if(!subscribed||!client?.connected){
+  // Reiniciar paginación al recuperar la conexión.
+  histQueued=0;histNotice('Sin conexión MQTT. Se actualizará al reconectar.');
+ }else if(pending){
+  histStatus='Esperando a que termine la otra consulta u orden…';histRender();
+ }else histPump();
+}
+function histQueryFailed(message){
+ if(!histAlive())return;
+ if(histExportLoading()){histExportFail(message+' Vuelve a pulsar Compartir historial.');histNotice(message);return;}
+ // Un solo reintento tras una respuesta de estado válida. No saturar al firmware
+ // si la LilyGO está sin red o si todavía usa una versión sin historial MQTT.
+ if(histRetryBudget>0){
+  histRetryBudget--;histRetryWaiting=true;histNotice(message+' Se reintentará cuando responda la LilyGO.');
+ }else histNotice(message+' Pulsa Actualizar.');
+}
+function histDisconnected(){
+ if(!histAlive())return;
+ histExportFail('Se perdió la conexión mientras se preparaba la copia. Espera la reconexión y vuelve a intentarlo.');
+ histQueued=0;histRetryWaiting=false;histRetryBudget=1;
+ histNotice('Conexión perdida. Se actualizará al reconectar.');
+}
+function histOnState(old,next){
+ if(!histAlive()||pending?.action===histAction||histQueued!==null)return;
+ if(histRetryWaiting){histRetryWaiting=false;histQueued=0;histNotice('LilyGO responde. Actualizando historial…');histPump();return;}
+ if(!histCache||histStale||next.result!=='OK'||!old)return;
+ const watering=n=>n.manual>0||n.states.some(v=>v==='open')||['ACTIVO','CERRANDO'].includes(n.volume?.state);
+ // Consultar una vez cuando se detecta un inicio o un final por estado.
+ // No leer periódicamente el historial ni inferir el cierre físico.
+ if(watering(old)!==watering(next)||old.lastOpen!==next.lastOpen)histAsk(0);
+}
+function openHistory(){
+ histCancelQueue();histView=el('div',undefined,'content history-content');panel('Historial de riegos',histView);
+ histStale=!!histCache;histStatus='';histAsk(0);
+}
+function acceptHistory(data,cursor){
+ if(!histAlive())return;
+ if(data.result!=='OK'){histExportFail(histResults[data.result]+' Vuelve a preparar la copia.');histNotice(histResults[data.result]);return;}
+ if(cursor){
+  if(!histCache||histCache.latest!==data.latest||histCache.count!==data.count||
+    histCache.active!==data.active||histCache.finPending!==data.finPending||histCache.next!==cursor||
+    histCache.rows.some(r=>data.rows.some(n=>n.id===r.id))){histExportFail('El historial cambió mientras se consultaba. Vuelve a preparar la copia.');histNotice('El historial ha cambiado durante la consulta. Pulsa Actualizar.');return;}
+  if(histCache.rows.length+data.rows.length>data.count||(!data.next&&histCache.rows.length+data.rows.length!==data.count)){
+   histExportFail('No se pudo completar la copia. Vuelve a prepararla.');histNotice('Lista incompleta. Pulsa Actualizar.');return;
+  }
+  histCache={...data,rows:histCache.rows.concat(data.rows),at:Date.now()};
+ }else{
+  if(!data.next&&data.rows.length!==data.count){histExportFail('No se pudo completar la copia. Vuelve a prepararla.');histNotice('Lista incompleta. Pulsa Actualizar.');return;}
+  histCache={...data,at:Date.now()};$('content').parentElement.scrollTop=0;
+ }
+ histStatus='';histStale=false;histRetryWaiting=false;histRetryBudget=0;if(histExportLoading())histExportPage(cursor);else histRender();
+}
+function histRender(){
+ if(!histAlive())return;
+ const p=histView,scroller=$('content').parentElement,scroll=scroller.scrollTop,busy=pending?.action===histAction||histQueued!==null;
+ p.replaceChildren();const data=histCache;
+ const toolbar=el('div',undefined,'hist-toolbar');
+ const refresh=button('Actualizar',()=>histAsk(0),'primary');
+ refresh.disabled=busy||histExportLoading();
+ const count=el('div',undefined,'hist-count');
+ count.append(el('strong',data?data.count+(data.count===1?' riego registrado':' riegos registrados'):'Historial local'),
+   el('small','Capacidad: '+histCapacity+' riegos'));
+ toolbar.append(count,refresh);
+ p.append(toolbar,button('PARAR RIEGO',()=>{close();request('CERRAR')},'danger wide'));
+ histExportPanel(p,busy);
+ if(histStatus)p.append(el('p',histStatus,'notice'));
+ if(data){
+  const summary=el('div',undefined,'hist-summary');
+  summary.append(el('small',(histStale?'Última consulta: '+new Date(data.at).toLocaleTimeString('es-ES')+' · Datos desactualizados':'Consultado a las '+new Date(data.at).toLocaleTimeString('es-ES'))),
+    el('small','Mostrando '+data.rows.length+' de '+data.count+' · Más recientes primero'));
+  p.append(summary);
+  if(data.active||data.finPending)p.append(el('p',histStale?'En la última consulta había un registro sin finalizar. Estado actual sin confirmar.':data.finPending?'Hay un cierre pendiente de guardar en la LilyGO.':'En la última consulta había un riego en curso; su registro todavía no está finalizado.','notice'));
+  if(!data.rows.length)p.append(el('p','Todavía no hay riegos registrados.','empty'));
+  for(const r of data.rows){
+   const item=el('article',undefined,'hist-card');
+   const h=el('div',undefined,'hist-card-head');
+   h.append(el('strong','Sector '+r.sector+' · #'+r.id),el('span',r.reason===0&&histStale?'Sin finalizar en última consulta':histMotivos[r.reason],'hist-tag '+([1,2].includes(r.reason)?'hist-ok':r.reason===0?'hist-neutral':'hist-alert')));
+   item.append(h,el('div',(r.origin===3?'Automático · P'+r.program:r.origin===2?'Manual · App':'Manual · Monitor serie')+' · '+(r.mode===1?'Tiempo':'Volumen'),'hist-kind'));
+   const fields=el('div',undefined,'hist-fields');
+   const field=(k,v)=>{const q=el('div');q.append(el('small',k),el('strong',v));fields.append(q);};
+   field('Inicio',histDate(r.start));field('Finalización',r.reason===0?'Pendiente en la consulta':histDate(r.end));
+   field('Objetivo',r.mode===1?histNum(r.target)+' s':histNum(r.target*r.liters/1000,9)+' m³');
+   field('Duración de secuencia',histDuration(r.duration));
+   item.append(fields);
+   const vol=el('div',undefined,'hist-water');
+   const value=r.measured?histNum(r.pulses*r.liters/1000,9)+' m³':'Sin dato';
+   vol.append(el('small','Volumen registrado'),el('strong',value),el('small',r.measured?histNum(r.pulses,0)+(r.pulses===1?' pulso':' pulsos')+' · '+histNum(r.pulses*r.liters,6)+' L':'No disponible'));
+   item.append(vol,el('small','Apertura: '+(r.opened?'ordenada':'no confirmada')+' · Cierre: '+(['pendiente','ordenado','fallo de maniobra'][r.closeState]),'hist-foot'));
+   p.append(item);
+  }
+  if(data.next){
+   const older=button('Ver anteriores',()=>histAsk(data.next),'wide');
+   older.disabled=busy||histStale||histExportLoading();p.append(older);
+  }
+ }
+ p.append(el('small','Los estados reflejan órdenes de maniobra, no posición física. Historial circular de 32 riegos.','hist-foot'));
+ scroller.scrollTop=scroll;
+}
+
+// R2.12: se prepara una copia completa de lectura; el envío requiere un segundo toque
+// para que iOS no pierda la activación del usuario durante las consultas MQTT.
+let histExport=null;
+function histExportLoading(){return histExport?.phase==='loading';}
+function histExportFail(message){
+ if(!histExportLoading())return;
+ histQueued=null;histRetryWaiting=false;histRetryBudget=0;
+ histExport={phase:'error',message};
+}
+function histStartExport(){
+ if(!histAlive()||histExportLoading()||pending?.action===histAction||histQueued!==null)return;
+ histExport={phase:'loading',firstAt:0,loaded:0,total:null};
+ if(!subscribed||!client?.connected){
+  histExportFail('Conéctate a la LilyGO para preparar una copia completa.');histRender();return;
+ }
+ histAsk(0);
+}
+function histCancelExport(){
+ if(!histExportLoading())return;
+ if(pending?.action===histAction)pending=null;
+ histQueued=null;histRetryWaiting=false;histRetryBudget=0;
+ histExport=null;histStatus='Preparación de la copia cancelada.';histRender();
+}
+function histExportPage(cursor){
+ if(!histExportLoading())return;
+ if(!cursor)histExport.firstAt=Date.now();
+ histExport.loaded=histCache.rows.length;histExport.total=histCache.count;
+ if(histCache.next){
+  histQueued=histCache.next;
+  histStatus='Recuperando el historial completo…';
+  // Entre páginas, si toca, consultar estado sin sacrificar la prioridad de CERRAR.
+  if(!pending&&Date.now()-last>2500)request('ESTADO');
+  histRender();
+  return;
+ }
+ if(histCache.rows.length!==histCache.count||!histExport.firstAt){
+  histExportFail('No se pudo completar la copia. Vuelve a preparar el historial.');histRender();return;
+ }
+ const snapshot={count:histCache.count,latest:histCache.latest,active:histCache.active,finPending:histCache.finPending,
+  rows:histCache.rows.map(r=>({...r})),firstAt:histExport.firstAt,lastAt:Date.now()};
+ histExport={phase:'ready',snapshot,text:histExportText(snapshot),csv:histExportCSV(snapshot),message:'',showText:false};
+ histRender();
+}
+const histReportDevice='Las Gallegas · Banco',histReportApp='R2.12',histReportFirmware='R19A (referencia; compatible con R16B para riegos)';
+function histReportTime(t){return new Date(t).toLocaleString('es-ES');}
+function histReportOrigin(r){return r.origin===3?'Automático · P'+r.program:r.origin===2?'Manual · App':'Manual · Monitor serie';}
+function histReportOpen(r){return r.opened?'Ordenada':'No confirmada';}
+function histReportClose(r){return ['Pendiente','Ordenado','Fallo de maniobra'][r.closeState];}
+function histReportTarget(r){return r.mode===1?histNum(r.target)+' s':histNum(r.target*r.liters/1000,9)+' m³ ('+r.target+' pulsos)';}
+function histReportState(s){return s.finPending?'Fin pendiente de guardar':s.active?'Riego en curso en la consulta':'Sin riego activo en la consulta';}
+function histExportText(s){
+ const lines=['RIEGO 4G — HISTORIAL DE RIEGOS','Programador: '+histReportDevice,
+  'App: '+histReportApp+' | Firmware compatible: '+histReportFirmware,
+  'Consulta (reloj del dispositivo): '+histReportTime(s.firstAt)+' — '+histReportTime(s.lastAt),
+  s.count+' riegos disponibles de '+histCapacity+'; copia completa, más recientes primero.',
+  'Estado de la consulta: '+histReportState(s),
+  'Volumen por pulsos reales; apertura/cierre son órdenes de maniobra, no confirmación física.',
+  'Fechas de riego según RTC; duración de la secuencia, incluidas las maniobras.',
+  'Solo pruebas de banco. El historial circular conserva hasta '+histCapacity+' riegos.',''];
+ if(!s.rows.length)lines.push('Sin registros.');
+ for(const r of s.rows){
+  lines.push('#'+r.id+' | Sector '+r.sector+' | '+histReportOrigin(r)+' | '+(r.mode===1?'Tiempo':'Volumen'),
+   'Motivo: '+histMotivos[r.reason],
+   'Inicio: '+histDate(r.start)+' | Fin: '+(r.reason===0?'Pendiente en la consulta':histDate(r.end)),
+   'Objetivo: '+histReportTarget(r)+' | Duración: '+histDuration(r.duration),
+   'Volumen: '+(r.measured?histNum(r.pulses*r.liters/1000,9)+' m³ ('+histNum(r.pulses*r.liters,6)+' L; '+r.pulses+' pulsos)':'Sin dato'),
+   'Calibración del registro: '+histNum(r.liters,6)+' L/pulso',
+   'Apertura: '+histReportOpen(r)+' | Cierre: '+histReportClose(r),'');
+ }
+ return lines.join('\n');
+}
+function histExportCSV(s){
+ // UTF-8 BOM, punto y coma y coma decimal para Excel en español. Fechas RTC
+ // se exportan como texto ISO sin conversión horaria. Vacío significa desconocido;
+ // nunca convertir un registro interrumpido en consumo cero.
+ const esc=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ const line=a=>a.map(esc).join(';');
+ const dec=n=>n.toLocaleString('es-ES',{useGrouping:false,maximumFractionDigits:9});
+ const rtc=n=>n?new Date(n*1000).toISOString().slice(0,19).replace('T',' '):'';
+ const head=['Programador','App','Firmware compatible','Consulta inicio (móvil)','Consulta fin (móvil)','Registros disponibles','Capacidad','Estado en consulta','Registro','Sector','Origen','Programa','Modo','Objetivo (s)','Objetivo (pulsos)','Objetivo (m³)','Inicio RTC local','Fin RTC local','Duración de secuencia (ms)','Volumen medido (m³)','Volumen medido (L)','Pulsos medidos','Litros por pulso','Motivo','Apertura (orden)','Cierre (orden)'];
+ const meta=[histReportDevice,histReportApp,histReportFirmware,histReportTime(s.firstAt),histReportTime(s.lastAt),s.count,histCapacity,histReportState(s)];
+ const rows=[line(head)];
+ for(const r of s.rows){
+  rows.push(line([...meta,r.id,r.sector,r.origin===3?'Automático':r.origin===2?'Manual · App':'Manual · Monitor serie',r.program?'P'+r.program:'',
+   r.mode===1?'Tiempo':'Volumen',r.mode===1?r.target:'',r.mode===2?r.target:'',r.mode===2?dec(r.target*r.liters/1000):'',
+   rtc(r.start),rtc(r.end),r.duration??'',r.measured?dec(r.pulses*r.liters/1000):'',r.measured?dec(r.pulses*r.liters):'',
+   r.measured?r.pulses:'',dec(r.liters),histMotivos[r.reason],histReportOpen(r),histReportClose(r)]));
+ }
+ if(!s.rows.length)rows.push(line([...meta,...Array(15).fill(''),'Sin registros','','']));
+ return '\uFEFF'+rows.join('\r\n')+'\r\n';
+}
+function histExportFeedback(report,message,showText=false){
+ if(!histAlive()||histExport!==report)return;
+ report.message=message;report.showText=showText;histRender();
+ if(showText){const a=$('histExportText');if(a){a.focus();a.select();a.setSelectionRange?.(0,a.value.length);}}
+}
+async function histShareText(report){
+ if(histExport!==report||report.phase!=='ready')return;
+ try{
+  if(typeof navigator.share==='function'){
+   await navigator.share({title:'Riego 4G · Historial',text:report.text});return;
+  }
+ }catch(e){if(e?.name==='AbortError')return;}
+ histExportFeedback(report,'El menú de compartir no está disponible. Copia el texto o descarga el archivo.',true);
+}
+async function histCopyText(report){
+ if(histExport!==report||report.phase!=='ready')return;
+ try{
+  if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(report.text);
+   histExportFeedback(report,'Historial copiado. Puedes pegarlo en WhatsApp o correo.');return;
+  }
+ }catch(e){}
+ histExportFeedback(report,'Selecciona y copia el texto para compartirlo.',true);
+}
+function histDownload(report,kind){
+ if(histExport!==report||report.phase!=='ready')return;
+ const ext=kind==='csv'?'csv':'txt',blob=new Blob([kind==='csv'?report.csv:report.text],{type:kind==='csv'?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+ const date=new Date(report.snapshot.lastAt),stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')+'_'+[date.getHours(),date.getMinutes(),date.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
+ let url;
+ try{
+  url=URL.createObjectURL(blob);
+  const a=el('a');a.href=url;a.download='Riego4G_historial_'+stamp+'.'+ext;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  histExportFeedback(report,'Archivo '+ext.toUpperCase()+' preparado. Revisa las descargas o la vista previa del navegador.');
+ }catch(e){
+  if(url)URL.revokeObjectURL(url);
+  histExportFeedback(report,'No se pudo preparar la descarga. Prueba a copiar el texto.',true);
+ }
+}
+function histExportPanel(p,busy){
+ const share=button('Compartir historial',histStartExport,'primary wide');
+ share.disabled=!!busy||histExportLoading();p.append(share);
+ if(!histExport)return;
+ const box=el('div',undefined,'hist-export');
+ if(histExportLoading()){
+  const x=histExport;
+  box.append(el('strong',x.total===null?'Preparando copia completa…':'Recuperando '+x.loaded+' de '+x.total+' riegos'),
+   el('small','Espera a que termine la consulta de todos los registros.'),button('Cancelar preparación',histCancelExport,'wide'));
+ }else if(histExport.phase==='error'){
+  box.append(el('p',histExport.message+' No se ha generado ningún informe parcial.','notice'));
+ }else if(histExport.phase==='ready'){
+  const r=histExport,s=r.snapshot;
+  box.append(el('strong','Copia completa · '+s.count+(s.count===1?' riego':' riegos')),
+   el('small','Consultada a las '+histReportTime(s.lastAt)+'. Se comparte esta copia, no los datos en directo.'));
+  if(histExport.snapshot.active||histExport.snapshot.finPending)box.append(el('small','Incluye un riego o cierre sin finalizar en el momento de la consulta.'));
+  if(histCache&&(histCache.latest!==s.latest||histCache.active!==s.active||histCache.finPending!==s.finPending)||histStale)box.append(el('small','Puede haber cambios posteriores. Prepara otra copia para actualizarla.'));
+  const actions=el('div',undefined,'hist-export-actions');
+  actions.append(button('Enviar texto',()=>histShareText(r),'primary'),button('Copiar texto',()=>histCopyText(r)),
+   button('Descargar TXT',()=>histDownload(r,'txt')),button('Descargar CSV',()=>histDownload(r,'csv')));
+  box.append(actions);
+  if(r.message)box.append(el('p',r.message,'notice'));
+  if(r.showText){const a=el('textarea');a.id='histExportText';a.readOnly=true;a.value=r.text;a.rows=8;a.setAttribute('aria-label','Historial completo para copiar');box.append(a);}
+ }
+ p.append(box);
+}
+
+// R2.12: consulta independiente, estrictamente de lectura. Sin suscripciones nuevas.
+const avisoAction='AVISOS_MQTT', avisoCapacity=32, avisoPageSize=4;
+const avisoLabels=['Presión recuperada','Presión baja','Presión alta','Sensor inválido','Fuera del rango nominal'];
+const avisoResults={OK:'OK',NVS:'Memoria de avisos no disponible o incompleta. Revisa el monitor serie.',FORMATO:'Consulta no válida.',CAMBIO:'Los avisos cambiaron. Pulsa Actualizar.',ERROR:'No se pudo transmitir la página.'};
+let avisoView=null,avisoCache=null,avisoQueued=null,avisoStatus='',avisoStale=false;
+function decodeAvisos(payload,id,cursor){
+ if(payload.length>512)return null;
+ const a=payload.split('|'),U32=4294967295;
+ const uint=(x,max=U32)=>/^\d+$/.test(x)&&Number.isSafeInteger(Number(x))&&Number(x)<=max;
+ const medida=(x,min,max)=>x==='-'||(/^-?\d+$/.test(x)&&Number.isSafeInteger(Number(x))&&Number(x)>=min&&Number(x)<=max);
+ if(a.length<8||a.length>12||a[0]!=='R4G17B'||a[1]!==id||!Object.prototype.hasOwnProperty.call(avisoResults,a[2])||
+    !uint(a[3],32)||a[4]!=='32'||!uint(a[5])||!uint(a[6])||!uint(a[7]))return null;
+ const result=a[2],count=Number(a[3]),latest=Number(a[5]),next=Number(a[6]),lost=Number(a[7]),rows=[];
+ if(result!=='OK')return a.length===8&&next===0?{result,count,latest,next,lost,rows}:null;
+ if(count!==Math.min(latest,32)||lost!==0)return null;
+ const first=cursor||latest,oldest=latest-count+1;
+ if(cursor&&(first>latest||first<oldest))return null;
+ const expected=count?Math.min(avisoPageSize,first-oldest+1):0;
+ if(a.length!==8+expected||next!==(count&&first-expected>=oldest?first-expected:0))return null;
+ for(const raw of a.slice(8)){
+  const fields=raw.split(',');
+  if(fields.length!==10)return null;
+  const [seq,riego,sector,rtc,kind,adc,ma,bar,min,max]=fields;
+  if(!uint(seq)||Number(seq)!==first-rows.length||!uint(riego)||!Number(riego)||!['1','2','3'].includes(sector)||
+    !uint(rtc)||Number(rtc)!==0&&(Number(rtc)<1735689600||Number(rtc)>4102444799)||!uint(kind,4)||
+    !medida(adc,0,5000)||!medida(ma,0,100000)||!medida(bar,-100000,100000)||
+    !uint(min,1000)||!uint(max,1000)||Number(min)>=Number(max)||
+    (kind==='3'?bar!=='-':[adc,ma,bar].includes('-')))return null;
+  const n=x=>x==='-'?null:Number(x);
+  rows.push({id:Number(seq),riego:Number(riego),sector:Number(sector),rtc:Number(rtc),kind:Number(kind),adc:n(adc),ma:n(ma),bar:n(bar),min:Number(min),max:Number(max)});
+ }
+ return {result,count,latest,next,lost,rows};
+}
+function avisoAlive(){return avisoView?.isConnected&&!$('overlay').hidden;}
+function avisoCancel(){avisoQueued=null;if(pending?.action===avisoAction)pending=null;avisoExport=null;}
+function avisoNotice(txt){avisoQueued=null;avisoExportFail(txt);avisoStatus=txt;avisoStale=true;avisoRender();}
+function avisoAsk(cursor=0){
+ if(!avisoAlive()||pending?.action===avisoAction)return;
+ if(!cursor&&avisoCache)avisoStale=true;
+ if(!subscribed||!client?.connected){avisoNotice('Sin conexión MQTT. Pulsa Actualizar al recuperar la conexión.');return;}
+ avisoQueued=cursor;avisoStatus=pending?'Esperando a que termine la otra consulta u orden…':'Consultando avisos…';avisoRender();avisoPump();
+}
+function avisoPump(){
+ if(!avisoAlive()){avisoCancel();return;}
+ if(avisoQueued===null||pending||!subscribed||!client?.connected)return;
+ const cursor=avisoQueued;avisoQueued=null;
+ const id=uid();pending={id,action:avisoAction,at:Date.now(),arg:String(cursor)};
+ avisoStatus=cursor?'Consultando avisos anteriores…':'Consultando avisos de la LilyGO…';avisoRender();
+ client.publish(base+'/cmd',avisoAction+':'+id+':'+cursor,{qos:0,retain:false},err=>{
+  if(err&&pending?.id===id){pending=null;avisoNotice('No se pudo enviar la consulta. Pulsa Actualizar.');}
+ });
+}
+function openAvisos(){
+ avisoCancel();avisoView=el('div',undefined,'content history-content');panel('Avisos de presión',avisoView);avisoStatus='';avisoStale=!!avisoCache;avisoAsk();
+}
+function acceptAvisos(data,cursor){
+ if(!avisoAlive())return;
+ if(data.result!=='OK'){avisoNotice(avisoResults[data.result]+(data.lost?' Avisos no guardados desde el arranque: '+data.lost+'.':''));return;}
+ if(cursor){
+  if(!avisoCache||avisoCache.latest!==data.latest||avisoCache.count!==data.count||avisoCache.next!==cursor||
+    avisoCache.rows.some(r=>data.rows.some(n=>n.id===r.id))||
+    avisoCache.rows.length+data.rows.length>data.count||!data.next&&avisoCache.rows.length+data.rows.length!==data.count){
+   avisoNotice('El historial de avisos cambió. Pulsa Actualizar para empezar de nuevo.');return;
+  }
+  avisoCache={...data,rows:avisoCache.rows.concat(data.rows),at:Date.now()};
+ }else{avisoCache={...data,at:Date.now()};$('content').parentElement.scrollTop=0;}
+ avisoStatus='';avisoStale=false;if(avisoExportLoading())avisoExportPage(cursor);else avisoRender();
+}
+function avisoRender(){
+ if(!avisoAlive())return;
+ const p=avisoView,d=avisoCache,busy=avisoQueued!==null||pending?.action===avisoAction,scroll=$('content').parentElement.scrollTop;
+ p.replaceChildren();const toolbar=el('div',undefined,'hist-toolbar'),count=el('div',undefined,'hist-count');
+ count.append(el('strong',d?d.count+(d.count===1?' evento registrado':' eventos registrados'):'Historial de avisos'),el('small','Capacidad: 32 eventos','pressure-detail'));
+ const refresh=button('Actualizar',()=>avisoAsk(0),'primary');refresh.disabled=busy||avisoExportLoading();
+ toolbar.append(count,refresh);
+ p.append(toolbar,button('PARAR RIEGO',()=>{close();request('CERRAR')},'danger wide'));
+ if(avisoStatus)p.append(el('p',avisoStatus,'notice'));
+ avisoExportPanel(p,busy);
+ if(d){
+  p.append(el('small',(avisoStale?'Última copia consultada (puede estar desactualizada)':'Consultado a las '+new Date(d.at).toLocaleTimeString('es-ES')),'hist-foot'));
+  p.append(el('small','Mostrando '+d.rows.length+' de '+d.count+' · Más recientes primero','hist-foot'));
+  if(!d.count)p.append(el('p','Todavía no hay avisos registrados.'));
+  for(const r of d.rows){
+   const card=el('article',undefined,'hist-card'),head=el('div',undefined,'hist-card-head');
+   head.append(el('strong','Sector '+r.sector+' · Aviso #'+r.id),el('span',avisoLabels[r.kind],'hist-tag '+(r.kind===0?'hist-ok':'hist-alert')));
+   card.append(head,el('p','Riego #'+r.riego+' · '+histDate(r.rtc),'pressure-detail'));
+   const measure=el('div',undefined,'hist-water');
+   measure.append(el('small',r.kind===4?'Presión calculada fuera de rango':'Presión en el evento'),el('strong',r.bar===null?'Sin dato':histNum(r.bar/1000)+' bar'),
+    el('small',r.ma===null?'Corriente no disponible':histNum(r.ma/1000)+' mA'+(r.adc===null?'':' · ADC '+histNum(r.adc/1000)+' V')));
+   card.append(measure,el('p','Límites: '+histNum(r.min/100)+' – '+histNum(r.max/100)+' bar'),
+     el('small','Solo aviso · no ordena cierre.','pressure-detail'));
+   p.append(card);
+  }
+  if(d.next){const older=button('Ver anteriores',()=>avisoAsk(d.next),'primary wide');older.disabled=busy||avisoStale||avisoExportLoading();p.append(older);}
+ }else if(!busy&&!avisoStatus)p.append(el('p','Pulsa Actualizar para leer los avisos.'));
+ p.append(el('small','Cambios confirmados de presión, no medición en directo. Los registros sobreviven al reinicio. Los más antiguos se sustituyen al superar la capacidad.','hist-foot'));
+ $('content').parentElement.scrollTop=scroll;
+}
+// R2.12: exportar una copia completa y coherente de los avisos.
+// Solo consultas AVISOS_MQTT; nunca modifica límites, sensores ni salidas.
+let avisoExport=null;
+function avisoExportLoading(){return avisoExport?.phase==='loading';}
+function avisoExportFail(message){
+ if(!avisoExportLoading())return;
+ avisoQueued=null;
+ avisoExport={phase:'error',message};
+}
+function avisoStartExport(){
+ if(!avisoAlive()||avisoExportLoading()||pending?.action===avisoAction||avisoQueued!==null)return;
+ avisoExport={phase:'loading',firstAt:0,loaded:0,total:null};
+ if(!subscribed||!client?.connected){
+  avisoExportFail('Conéctate a la LilyGO para preparar una copia completa.');avisoRender();return;
+ }
+ avisoAsk(0);
+}
+function avisoCancelExport(){
+ if(!avisoExportLoading())return;
+ avisoCancel();avisoStatus='Preparación de la copia cancelada.';avisoRender();
+}
+function avisoExportPage(cursor){
+ if(!avisoExportLoading())return;
+ if(!cursor)avisoExport.firstAt=Date.now();
+ avisoExport.loaded=avisoCache.rows.length;avisoExport.total=avisoCache.count;
+ if(avisoCache.next){
+  avisoQueued=avisoCache.next;
+  avisoStatus='Recuperando todos los avisos…';
+  // Dejar que la consulta de estado se intercale entre páginas.
+  if(!pending&&Date.now()-last>2500)request('ESTADO');
+  avisoRender();return;
+ }
+ if(avisoCache.rows.length!==avisoCache.count||!avisoExport.firstAt){
+  avisoNotice('No se pudo completar la copia. Vuelve a pulsar Compartir avisos.');return;
+ }
+ const snapshot={count:avisoCache.count,latest:avisoCache.latest,
+  rows:avisoCache.rows.map(r=>({...r})),firstAt:avisoExport.firstAt,lastAt:Date.now()};
+ avisoExport={phase:'ready',snapshot,text:avisoExportText(snapshot),csv:avisoExportCSV(snapshot),message:'',showText:false};
+ avisoRender();
+}
+function avisoMeasurement(n,divisor,unit){return n===null?'Sin dato':histNum(n/divisor,3)+' '+unit;}
+function avisoExportText(s){
+ const lines=['RIEGO 4G — HISTORIAL DE AVISOS DE PRESIÓN','Programador: '+histReportDevice,
+  'App: '+histReportApp+' | Firmware compatible: R17C (referencia)',
+  'Consulta (reloj del dispositivo): '+histReportTime(s.firstAt)+' — '+histReportTime(s.lastAt),
+  s.count+' eventos disponibles de '+avisoCapacity+'; copia completa, más recientes primero.',
+  'Fechas de eventos según RTC. Valores de cada evento confirmado; no son lecturas en directo.',
+  'Solo avisos: no ordenan cierre. Solo pruebas de banco.',
+  'Historial circular de hasta '+avisoCapacity+' eventos.',''];
+ if(!s.rows.length)lines.push('Sin eventos registrados.');
+ for(const r of s.rows)lines.push(
+  'Aviso #'+r.id+' | Sector '+r.sector+' | Riego #'+r.riego,
+  'Evento: '+avisoLabels[r.kind], 'Fecha RTC: '+histDate(r.rtc),
+  (r.kind===4?'Presión calculada fuera de rango: ':'Presión: ')+avisoMeasurement(r.bar,1000,'bar'),
+  'Corriente: '+avisoMeasurement(r.ma,1000,'mA')+' | ADC: '+avisoMeasurement(r.adc,1000,'V'),
+  'Límites: '+histNum(r.min/100,2)+' – '+histNum(r.max/100,2)+' bar','');
+ return lines.join('\n');
+}
+function avisoExportCSV(s){
+ const line=a=>a.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';');
+ const dec=n=>n===null?'':n.toLocaleString('es-ES',{useGrouping:false,maximumFractionDigits:3});
+ const rtc=n=>n?new Date(n*1000).toISOString().slice(0,19).replace('T',' '):'';
+ const head=['Programador','App','Firmware compatible','Consulta inicio (móvil)','Consulta fin (móvil)','Eventos disponibles','Capacidad','Aviso','Sector','Riego','Fecha RTC local','Evento','Presión calculada (bar)','Corriente (mA)','ADC (V)','Límite mínimo (bar)','Límite máximo (bar)','Acción'];
+ const meta=[histReportDevice,histReportApp,'R17C (referencia)',histReportTime(s.firstAt),histReportTime(s.lastAt),s.count,avisoCapacity];
+ const rows=[line(head)];
+ for(const r of s.rows)rows.push(line([...meta,r.id,r.sector,r.riego,rtc(r.rtc),avisoLabels[r.kind],
+  dec(r.bar===null?null:r.bar/1000),dec(r.ma===null?null:r.ma/1000),dec(r.adc===null?null:r.adc/1000),dec(r.min/100),dec(r.max/100),'Solo aviso']));
+ if(!s.rows.length)rows.push(line([...meta,'','','','','Sin eventos registrados','','','','','','']));
+ return '\uFEFF'+rows.join('\r\n')+'\r\n';
+}
+function avisoExportFeedback(report,message,showText=false){
+ if(!avisoAlive()||avisoExport!==report)return;
+ report.message=message;report.showText=showText;avisoRender();
+ if(showText){const a=$('avisoExportText');if(a){a.focus();a.select();a.setSelectionRange?.(0,a.value.length);}}
+}
+async function avisoShareText(report){
+ if(avisoExport!==report||report.phase!=='ready')return;
+ try{if(typeof navigator.share==='function'){await navigator.share({title:'Riego 4G · Avisos de presión',text:report.text});return;}}
+ catch(e){if(e?.name==='AbortError')return;}
+ avisoExportFeedback(report,'El menú de compartir no está disponible. Copia el texto o descarga el archivo.',true);
+}
+async function avisoCopyText(report){
+ if(avisoExport!==report||report.phase!=='ready')return;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(report.text);
+  avisoExportFeedback(report,'Avisos copiados. Puedes pegarlos en WhatsApp o correo.');return;}}catch(e){}
+ avisoExportFeedback(report,'Selecciona y copia el texto para compartirlo.',true);
+}
+function avisoDownload(report,kind){
+ if(avisoExport!==report||report.phase!=='ready')return;
+ const ext=kind==='csv'?'csv':'txt',blob=new Blob([kind==='csv'?report.csv:report.text],{type:kind==='csv'?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+ const date=new Date(report.snapshot.lastAt),stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')+'_'+[date.getHours(),date.getMinutes(),date.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
+ let url;
+ try{url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='Riego4G_avisos_presion_'+stamp+'.'+ext;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  avisoExportFeedback(report,'Archivo '+ext.toUpperCase()+' preparado. Revisa las descargas o la vista previa del navegador.');
+ }catch(e){if(url)URL.revokeObjectURL(url);avisoExportFeedback(report,'No se pudo preparar la descarga. Prueba a copiar el texto.',true);}
+}
+function avisoExportPanel(p,busy){
+ const share=button('Compartir avisos',avisoStartExport,'primary wide');
+ share.disabled=!!busy||avisoExportLoading();p.append(share);
+ if(!avisoExport)return;
+ const box=el('div',undefined,'hist-export');
+ if(avisoExportLoading()){
+  const x=avisoExport;
+  box.append(el('strong',x.total===null?'Preparando copia completa…':'Recuperando '+x.loaded+' de '+x.total+' eventos'),
+   el('small','Espera a que termine la consulta de todos los avisos.'),button('Cancelar preparación',avisoCancelExport,'wide'));
+ }else if(avisoExport.phase==='error'){
+  box.append(el('p',avisoExport.message+' No se ha generado ningún informe parcial.','notice'));
+ }else if(avisoExport.phase==='ready'){
+  const r=avisoExport,s=r.snapshot;
+  box.append(el('strong','Copia completa · '+s.count+(s.count===1?' evento':' eventos')),
+   el('small','Consultada a las '+histReportTime(s.lastAt)+'. Se comparte esta copia, no los datos en directo.'));
+  if(avisoStale||avisoCache&&(avisoCache.latest!==s.latest||avisoCache.count!==s.count))
+   box.append(el('small','Puede haber cambios posteriores. Prepara otra copia para actualizarla.'));
+  const actions=el('div',undefined,'hist-export-actions');
+  actions.append(button('Enviar texto',()=>avisoShareText(r),'primary'),button('Copiar texto',()=>avisoCopyText(r)),
+   button('Descargar TXT',()=>avisoDownload(r,'txt')),button('Descargar CSV',()=>avisoDownload(r,'csv')));
+  box.append(actions);
+  if(r.message)box.append(el('p',r.message,'notice'));
+  if(r.showText){const a=el('textarea');a.id='avisoExportText';a.readOnly=true;a.value=r.text;a.rows=8;a.setAttribute('aria-label','Historial completo de avisos para copiar');box.append(a);}
+ }
+ p.append(box);
+}
+
+// R2.12: ajustes reales de presión por sector, únicamente avisos.
+const presCfgActions=['CONFIG_PRESION','AJUSTAR_PRESION'];
+const presCfgReasons={OK:'Ajustes actuales de la LilyGO',CODIGO:'Código ARMAR PRESION incorrecto o caducado.',CADUCADO:'Orden fuera de plazo.',ESTADO:'Ajuste bloqueado: revisa batería, RTC, conexión y salidas.',NVS:'Memoria de configuración no disponible; no se confirma la vigilancia.',FORMATO:'Ajustes no válidos.'};
+let presCfgView=null,presCfgSector=0,presCfgData=null,presCfgAt=0,presCfgExpected=null;
+function presCfgAlive(){return presCfgView?.isConnected&&!$('overlay').hidden;}
+function decodePresCfg(payload,id){
+ if(payload.length>180)return null;
+ const a=payload.split('|');
+ if(a.length!==7||a[0]!=='R4G17C'||a[1]!==id||!Object.hasOwn(presCfgReasons,a[2])||!['0','1'].includes(a[3]))return null;
+ const rows=[];
+ for(const raw of a.slice(4)){
+  if(raw==='-'){rows.push(null);continue;}
+  if(!/^\d{1,4}(,\d{1,4}){4}$/.test(raw))return null;
+  const [enabled,min,max,wait,confirm]=raw.split(',').map(Number);
+  if(enabled>1||min>=max||max>1000||wait>120||confirm<1||confirm>60)return null;
+  rows.push({enabled,min,max,wait,confirm});
+ }
+ if(rows.some(r=>r===null)&&(!rows.every(r=>r===null)||a[2]==='OK'||a[3]!=='0'))return null;
+ if(a[2]==='NVS'&&!rows.every(r=>r===null))return null;
+ return {result:a[2],editable:a[3]==='1',rows};
+}
+function presCfgStop(){return button('PARAR RIEGO',()=>request('CERRAR'),'danger wide');}
+function presCfgMessage(msg,refresh=true){
+ presCfgData=null;presCfgExpected=null;
+ if(presCfgAlive()){
+  presCfgView.replaceChildren(el('p',msg,'notice'),presCfgStop());
+  if(refresh)presCfgView.append(button('Actualizar',()=>openPresCfg(presCfgSector),'primary wide'));
+ }
+}
+function presCfgSend(action,arg=''){
+ if(!fresh()||!subscribed||!client?.connected||pending&&pending.action!=='ESTADO')return false;
+ const id=uid();pending={id,action,at:Date.now(),arg};
+ client.publish(base+'/cmd',action+':'+id+(arg?':'+arg:''),{qos:0,retain:false},err=>{
+  if(err&&pending?.id===id){pending=null;presCfgMessage('Envío sin confirmar. Actualiza antes de repetir.');}
+ });
+ return true;
+}
+function openPresCfg(i){
+ if(!Number.isInteger(i)||i<0||i>2)return;
+ presCfgSector=i;presCfgView=el('div',undefined,'content');
+ panel('Presión · Sector '+(i+1),presCfgView);
+ presCfgMessage('Consultando ajustes guardados…',false);
+ if(!presCfgSend('CONFIG_PRESION'))presCfgMessage('Sin conexión reciente o hay una orden pendiente.');
+}
+function presCfgField(p,label,node){const l=el('label',label,'formlabel');const id='presCfg'+label.replace(/[^a-zA-Z0-9]/g,'');node.id=id;l.setAttribute('for',id);p.append(l,node);}
+function showPresCfg(data,action){
+ if(!presCfgAlive())return;
+ const i=presCfgSector,p=presCfgView,r=data.rows[i];
+ let msg=presCfgReasons[data.result];
+ if(action==='AJUSTAR_PRESION'&&data.result==='OK'){
+  const e=presCfgExpected;
+  msg=e&&e.sector===i&&r&&['enabled','min','max','wait','confirm'].every(k=>r[k]===e[k])?
+    'Configuración guardada y confirmada por la LilyGO.':'Respuesta no coincide con lo solicitado. Actualiza antes de repetir.';
+ }
+ presCfgExpected=null;presCfgData=data;presCfgAt=Date.now();
+ p.replaceChildren(el('p',msg,'notice'),presCfgStop());
+ if(!r){p.append(button('Actualizar',()=>openPresCfg(i),'primary wide'));return;}
+ const editable=data.editable&&fresh()&&actual.states.every(v=>v==='closed');
+ const mode=el('select');for(const [v,label] of [['1','Activada'],['0','Desactivada']]){const o=el('option',label);o.value=v;mode.append(o);}
+ mode.value=String(r.enabled);mode.disabled=!editable;
+ presCfgField(p,'Vigilancia de presión',mode);
+ const fields=el('div',undefined,'pres-cfg-fields');
+ function number(label,value,max,step,min,inputMode){
+  const n=el('input');n.type='text';n.inputMode=inputMode;n.value=String(value).replace('.',',');n.maxLength=inputMode==='decimal'?5:3;n.autocomplete='off';n.disabled=!editable;presCfgField(fields,label,n);return n;
+ }
+ const low=number('Presión mínima (bar)',r.min/100,10,.01,0,'decimal');
+ const high=number('Presión máxima (bar)',r.max/100,10,.01,0,'decimal');
+ const wait=number('Estabilización (s)',r.wait,120,1,0,'numeric');
+ fields.append(el('small','Espera tras la apertura ordenada, antes de evaluar la presión.','pressure-detail'));
+ const confirm=number('Confirmación (s)',r.confirm,60,1,1,'numeric');
+ fields.append(el('small','Tiempo que debe mantenerse el cambio antes de registrar un aviso.','pressure-detail'));
+ p.append(fields);fields.hidden=mode.value==='0';mode.onchange=()=>{fields.hidden=mode.value==='0';};
+ p.append(el('small','Solo avisos; no ordenan el cierre de válvulas.','pressure-detail'));
+ if(!editable){p.append(el('p','Se puede consultar, pero no guardar en el estado actual. Detén el riego y actualiza.','notice'),button('Actualizar',()=>openPresCfg(i),'primary wide'));return;}
+ const c=el('input');c.type='text';c.inputMode='numeric';c.maxLength=8;c.autocomplete='off';c.placeholder='8 cifras del monitor serie';c.value='';c.spellcheck=false;
+ p.append(el('small','Para guardar, escribe ARMAR PRESION en el monitor serie (120 s).','pressure-detail'));
+ presCfgField(p,'Código de un solo uso',c);
+ const err=el('p','','notice');err.hidden=true;p.append(err);
+ const submit=button('Guardar configuración',()=>{
+  const dec=n=>{const s=n.value.trim().replace(',','.');return /^\d{1,2}(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):NaN;};
+  const int=n=>/^\d{1,3}$/.test(n.value.trim())?Number(n.value):NaN;
+  const en=Number(mode.value);
+  const x={sector:i,enabled:en,min:en?dec(low):r.min,max:en?dec(high):r.max,wait:en?int(wait):r.wait,confirm:en?int(confirm):r.confirm};
+  if(![0,1].includes(x.enabled)||!Number.isInteger(x.min)||!Number.isInteger(x.max)||x.min<0||x.min>=x.max||x.max>1000||!Number.isInteger(x.wait)||x.wait<0||x.wait>120||!Number.isInteger(x.confirm)||x.confirm<1||x.confirm>60){
+   err.hidden=false;err.textContent='Revisa los límites: 0 ≤ mínimo < máximo ≤ 10 bar; estabilización 0–120 s; confirmación 1–60 s.';return;
+  }
+  if(!/^\d{8}$/.test(c.value.trim())){err.hidden=false;err.textContent='Introduce el código de ocho cifras de ARMAR PRESION.';return;}
+  if(!fresh()||!actual.states.every(v=>v==='closed')||Date.now()-presCfgAt>120000||presCfgData!==data){err.hidden=false;err.textContent='Estado o consulta no reciente. Actualiza antes de guardar.';return;}
+  const arg=c.value.trim()+':'+[i+1,x.enabled,x.min,x.max,x.wait,x.confirm].join(',');
+  // Set pending state before publish; never retry a write automatically.
+  if(pending&&pending.action!=='ESTADO'){err.hidden=false;err.textContent='Hay otra orden pendiente.';return;}
+  presCfgExpected=x;presCfgData=null;p.replaceChildren(el('p','Guardando; esperando confirmación de la LilyGO…','notice'),presCfgStop());
+  if(!presCfgSend('AJUSTAR_PRESION',arg))presCfgMessage('No se pudo enviar. Actualiza antes de repetir.');
+ },'primary wide');
+ p.append(submit,button('Actualizar',()=>openPresCfg(i),'wide'));
+}
+
+const qAvisoAction='AVISOS_CAUDAL_MQTT', qAvisoCapacity=32, qAvisoPageSize=2;
+const qAvisoLabels=['Caudal recuperado','Caudal bajo','Caudal alto','Sin pulsos','Contador no disponible'];
+const qAvisoResults={OK:'OK',NVS:'Memoria de avisos no disponible o incompleta. Revisa el monitor serie.',FORMATO:'Consulta no válida.',CAMBIO:'Los avisos cambiaron. Pulsa Actualizar.',ERROR:'No se pudo transmitir la página.'};
+let qAvisoView=null,qAvisoCache=null,qAvisoQueued=null,qAvisoStatus='',qAvisoStale=false;
+function decodeQAvisos(payload,id,cursor){
+ if(payload.length>512)return null;
+ const a=payload.split('|'),U32=4294967295;
+ const uint=(x,max=U32)=>/^\d{1,10}$/.test(x)&&Number(x)<=max;
+ const pos=(x,max)=>/^(?:\d+(?:\.\d+)?)(?:e[+-]?\d+)?$/i.test(x)&&Number(x)>0&&Number(x)<=max;
+ if(a.length<8||a.length>10||a[0]!=='R4G18B'||a[1]!==id||!Object.hasOwn(qAvisoResults,a[2])||!uint(a[3],32)||a[4]!=='32'||!uint(a[5])||!uint(a[6])||!uint(a[7]))return null;
+ const result=a[2],count=Number(a[3]),latest=Number(a[5]),next=Number(a[6]),lost=Number(a[7]),rows=[];
+ if(result!=='OK')return a.length===8&&next===0?{result,count,latest,next,lost,rows}:null;
+ if(count!==Math.min(latest,32)||lost!==0)return null;
+ const first=cursor||latest,oldest=latest-count+1;
+ if(cursor&&(first>latest||first<oldest))return null;
+ const expected=count?Math.min(qAvisoPageSize,first-oldest+1):0;
+ if(a.length!==8+expected||next!==(count&&first-expected>=oldest?first-expected:0))return null;
+ for(const raw of a.slice(8)){
+  const fields=raw.split(',');if(fields.length!==14)return null;
+  const [seq,riego,sector,rtc,kind,q,period,age,liters,min,max,fill,confirm,timeout]=fields;
+  if(!uint(seq)||Number(seq)!==first-rows.length||!uint(riego)||!Number(riego)||!['1','2','3'].includes(sector)||!uint(rtc)||Number(rtc)!==0&&(Number(rtc)<1735689600||Number(rtc)>4102444799)||!uint(kind,4)||!uint(age)||!pos(liters,1000000)||!uint(min,1000000)||!uint(max,1000000)||Number(min)>=Number(max)||!uint(fill,3600)||!uint(confirm,3600)||Number(confirm)<1||!uint(timeout,86400)||Number(timeout)<5)return null;
+  if(Number(kind)>=3?(q!=='-'||period!=='-'):(!pos(q,3600000000)||!uint(period)||!Number(period)))return null;
+  if(Number(kind)<3&&Math.abs(Number(q)-Number(liters)*3600/Number(period))>Math.max(1e-10,Number(q)*1e-9))return null;
+  rows.push({id:Number(seq),riego:Number(riego),sector:Number(sector),rtc:Number(rtc),kind:Number(kind),q:q==='-'?null:Number(q),period:period==='-'?null:Number(period),age:Number(age),liters:Number(liters),min:Number(min),max:Number(max),fill:Number(fill),confirm:Number(confirm),timeout:Number(timeout)});
+ }
+ return {result,count,latest,next,lost,rows};
+}
+
+function qAvisoAlive(){return qAvisoView?.isConnected&&!$('overlay').hidden;}
+function qAvisoCancel(){qAvisoQueued=null;if(pending?.action===qAvisoAction)pending=null;qAvisoExport=null;}
+function qAvisoNotice(txt){qAvisoQueued=null;qAvisoExportFail(txt);qAvisoStatus=txt;qAvisoStale=true;qAvisoRender();}
+function qAvisoAsk(cursor=0){
+ if(!qAvisoAlive()||pending?.action===qAvisoAction)return;
+ if(!cursor&&qAvisoCache)qAvisoStale=true;
+ if(!subscribed||!client?.connected){qAvisoNotice('Sin conexión MQTT. Pulsa Actualizar al recuperar la conexión.');return;}
+ qAvisoQueued=cursor;qAvisoStatus=pending?'Esperando a que termine la otra consulta u orden…':'Consultando avisos…';qAvisoRender();qAvisoPump();
+}
+function qAvisoPump(){
+ if(!qAvisoAlive()){qAvisoCancel();return;}
+ if(qAvisoQueued===null||pending||!subscribed||!client?.connected)return;
+ const cursor=qAvisoQueued;qAvisoQueued=null;
+ const id=uid();pending={id,action:qAvisoAction,at:Date.now(),arg:String(cursor)};
+ qAvisoStatus=cursor?'Consultando avisos anteriores…':'Consultando avisos de la LilyGO…';qAvisoRender();
+ client.publish(base+'/cmd',qAvisoAction+':'+id+':'+cursor,{qos:0,retain:false},err=>{
+  if(err&&pending?.id===id){pending=null;qAvisoNotice('No se pudo enviar la consulta. Pulsa Actualizar.');}
+ });
+}
+function openQAvisos(){
+ qAvisoCancel();qAvisoView=el('div',undefined,'content history-content');panel('Avisos de caudal',qAvisoView);qAvisoStatus='';qAvisoStale=!!qAvisoCache;qAvisoAsk();
+}
+function acceptQAvisos(data,cursor){
+ if(!qAvisoAlive())return;
+ if(data.result!=='OK'){qAvisoNotice(qAvisoResults[data.result]+(data.lost?' Avisos no guardados desde el arranque: '+data.lost+'.':''));return;}
+ if(cursor){
+  if(!qAvisoCache||qAvisoCache.latest!==data.latest||qAvisoCache.count!==data.count||qAvisoCache.next!==cursor||
+    qAvisoCache.rows.some(r=>data.rows.some(n=>n.id===r.id))||
+    qAvisoCache.rows.length+data.rows.length>data.count||!data.next&&qAvisoCache.rows.length+data.rows.length!==data.count){
+   qAvisoNotice('El historial de avisos cambió. Pulsa Actualizar para empezar de nuevo.');return;
+  }
+  qAvisoCache={...data,rows:qAvisoCache.rows.concat(data.rows),at:Date.now()};
+ }else{qAvisoCache={...data,at:Date.now()};$('content').parentElement.scrollTop=0;}
+ qAvisoStatus='';qAvisoStale=false;if(qAvisoExportLoading())qAvisoExportPage(cursor);else qAvisoRender();
+}
+function qAvisoRender(){
+ if(!qAvisoAlive())return;
+ const p=qAvisoView,d=qAvisoCache,busy=qAvisoQueued!==null||pending?.action===qAvisoAction,scroll=$('content').parentElement.scrollTop;
+ p.replaceChildren();const toolbar=el('div',undefined,'hist-toolbar'),count=el('div',undefined,'hist-count');
+ count.append(el('strong',d?d.count+(d.count===1?' evento registrado':' eventos registrados'):'Historial de avisos'),el('small','Capacidad: 32 eventos','pressure-detail'));
+ const refresh=button('Actualizar',()=>qAvisoAsk(0),'primary');refresh.disabled=busy||qAvisoExportLoading();
+ toolbar.append(count,refresh);
+ p.append(toolbar,button('PARAR RIEGO',()=>{close();request('CERRAR')},'danger wide'));
+ if(qAvisoStatus)p.append(el('p',qAvisoStatus,'notice'));
+ qAvisoExportPanel(p,busy);
+ if(d){
+  p.append(el('small',(qAvisoStale?'Última copia consultada (puede estar desactualizada)':'Consultado a las '+new Date(d.at).toLocaleTimeString('es-ES')),'hist-foot'));
+  p.append(el('small','Mostrando '+d.rows.length+' de '+d.count+' · Más recientes primero','hist-foot'));
+  if(!d.count)p.append(el('p','Todavía no hay avisos registrados.'));
+  for(const r of d.rows){
+   const card=el('article',undefined,'hist-card'),head=el('div',undefined,'hist-card-head');
+   head.append(el('strong','Sector '+r.sector+' · Aviso #'+r.id),el('span',qAvisoLabels[r.kind],'hist-tag '+(r.kind===0?'hist-ok':'hist-alert')));
+   card.append(head,el('p','Riego #'+r.riego+' · '+histDate(r.rtc),'pressure-detail'));
+   const measure=el('div',undefined,'hist-water');
+   measure.append(el('small','Caudal en el evento'),el('strong',r.q===null?'Sin dato':histNum(r.q,3)+' m³/h'),
+    el('small',r.period===null?(r.kind===3?'Sin pulsos durante '+histNum(r.age/1000,3)+' s':'Sin estimación válida'):'Periodo: '+histNum(r.period/1000,3)+' s'),
+    el('small',histNum(r.liters,6)+' L/pulso'));
+   card.append(measure,el('p','Límites: '+histNum(r.min/100,2)+' – '+histNum(r.max/100,2)+' m³/h'),
+     el('small','Llenado: '+r.fill+' s · Confirmación: '+r.confirm+' s · Sin pulso: '+r.timeout+' s','pressure-detail'),
+     el('small','Solo aviso · no ordena cierre.','pressure-detail'));
+   p.append(card);
+  }
+  if(d.next){const older=button('Ver anteriores',()=>qAvisoAsk(d.next),'primary wide');older.disabled=busy||qAvisoStale||qAvisoExportLoading();p.append(older);}
+ }else if(!busy&&!qAvisoStatus)p.append(el('p','Pulsa Actualizar para leer los avisos.'));
+ p.append(el('small','Cambios confirmados de caudal, no medición en directo. Los registros sobreviven al reinicio. Los más antiguos se sustituyen al superar la capacidad.','hist-foot'));
+ $('content').parentElement.scrollTop=scroll;
+}
+// R2.12: exportar una copia completa y coherente de los avisos.
+// Solo consultas AVISOS_CAUDAL_MQTT; nunca modifica límites, sensores ni salidas.
+let qAvisoExport=null;
+function qAvisoExportLoading(){return qAvisoExport?.phase==='loading';}
+function qAvisoExportFail(message){
+ if(!qAvisoExportLoading())return;
+ qAvisoQueued=null;
+ qAvisoExport={phase:'error',message};
+}
+function qAvisoStartExport(){
+ if(!qAvisoAlive()||qAvisoExportLoading()||pending?.action===qAvisoAction||qAvisoQueued!==null)return;
+ qAvisoExport={phase:'loading',firstAt:0,loaded:0,total:null};
+ if(!subscribed||!client?.connected){
+  qAvisoExportFail('Conéctate a la LilyGO para preparar una copia completa.');qAvisoRender();return;
+ }
+ qAvisoAsk(0);
+}
+function qAvisoCancelExport(){
+ if(!qAvisoExportLoading())return;
+ qAvisoCancel();qAvisoStatus='Preparación de la copia cancelada.';qAvisoRender();
+}
+function qAvisoExportPage(cursor){
+ if(!qAvisoExportLoading())return;
+ if(!cursor)qAvisoExport.firstAt=Date.now();
+ qAvisoExport.loaded=qAvisoCache.rows.length;qAvisoExport.total=qAvisoCache.count;
+ if(qAvisoCache.next){
+  qAvisoQueued=qAvisoCache.next;
+  qAvisoStatus='Recuperando todos los avisos…';
+  // Dejar que la consulta de estado se intercale entre páginas.
+  if(!pending&&Date.now()-last>2500)request('ESTADO');
+  qAvisoRender();return;
+ }
+ if(qAvisoCache.rows.length!==qAvisoCache.count||!qAvisoExport.firstAt){
+  qAvisoNotice('No se pudo completar la copia. Vuelve a pulsar Compartir avisos.');return;
+ }
+ const snapshot={count:qAvisoCache.count,latest:qAvisoCache.latest,
+  rows:qAvisoCache.rows.map(r=>({...r})),firstAt:qAvisoExport.firstAt,lastAt:Date.now()};
+ qAvisoExport={phase:'ready',snapshot,text:qAvisoExportText(snapshot),csv:qAvisoExportCSV(snapshot),message:'',showText:false};
+ qAvisoRender();
+}
+function qAvisoExportText(s){
+ const lines=['RIEGO 4G — HISTORIAL DE AVISOS DE CAUDAL','Programador: '+histReportDevice,
+ 'App: '+histReportApp+' | Firmware compatible: R19A (referencia)',
+ 'Consulta (reloj del dispositivo): '+histReportTime(s.firstAt)+' — '+histReportTime(s.lastAt),
+ s.count+' eventos disponibles de 32; copia completa, más recientes primero.',
+ 'Fechas según RTC. Valores de cada evento confirmado, no lecturas en directo.',
+ 'Solo avisos; no ordenan cierre. Solo pruebas de banco. Historial circular de 32 eventos.',''];
+ if(!s.rows.length)lines.push('Sin eventos registrados.');
+ for(const r of s.rows)lines.push('Aviso #'+r.id+' | Sector '+r.sector+' | Riego #'+r.riego,
+ 'Evento: '+qAvisoLabels[r.kind],'Fecha RTC: '+histDate(r.rtc),
+ 'Caudal: '+(r.q===null?'Sin dato':histNum(r.q,3)+' m³/h')+' | Periodo: '+(r.period===null?'Sin dato':histNum(r.period/1000,3)+' s'),
+ 'Edad registrada: '+histNum(r.age/1000,3)+' s | Calibración: '+histNum(r.liters,6)+' L/pulso',
+ 'Límites: '+histNum(r.min/100,2)+' – '+histNum(r.max/100,2)+' m³/h',
+ 'Llenado: '+r.fill+' s | Confirmación: '+r.confirm+' s | Sin pulso: '+r.timeout+' s','');
+ return lines.join('\n');
+}
+function qAvisoExportCSV(s){
+ const line=a=>a.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';');
+ const dec=n=>n===null?'':n.toLocaleString('es-ES',{useGrouping:false,maximumFractionDigits:9});
+ const rtc=n=>n?new Date(n*1000).toISOString().slice(0,19).replace('T',' '):'';
+ const head=['Programador','App','Firmware compatible','Consulta inicio (móvil)','Consulta fin (móvil)','Eventos disponibles','Capacidad','Aviso','Sector','Riego','Fecha RTC local','Evento','Caudal estimado (m³/h)','Periodo (s)','Edad (s)','Litros/pulso','Mínimo (m³/h)','Máximo (m³/h)','Llenado (s)','Confirmación (s)','Sin pulso (s)','Acción'];
+ const meta=[histReportDevice,histReportApp,'R19A (referencia)',histReportTime(s.firstAt),histReportTime(s.lastAt),s.count,32];
+ const rows=[line(head)];
+ for(const r of s.rows)rows.push(line([...meta,r.id,r.sector,r.riego,rtc(r.rtc),qAvisoLabels[r.kind],dec(r.q),dec(r.period===null?null:r.period/1000),dec(r.age/1000),dec(r.liters),dec(r.min/100),dec(r.max/100),r.fill,r.confirm,r.timeout,'Solo aviso']));
+ if(!s.rows.length)rows.push(line([...meta,'','','','','Sin eventos registrados',...Array(10).fill('')]));
+ return '\uFEFF'+rows.join('\r\n')+'\r\n';
+}
+
+function qAvisoExportFeedback(report,message,showText=false){
+ if(!qAvisoAlive()||qAvisoExport!==report)return;
+ report.message=message;report.showText=showText;qAvisoRender();
+ if(showText){const a=$('qAvisoExportText');if(a){a.focus();a.select();a.setSelectionRange?.(0,a.value.length);}}
+}
+async function qAvisoShareText(report){
+ if(qAvisoExport!==report||report.phase!=='ready')return;
+ try{if(typeof navigator.share==='function'){await navigator.share({title:'Riego 4G · Avisos de caudal',text:report.text});return;}}
+ catch(e){if(e?.name==='AbortError')return;}
+ qAvisoExportFeedback(report,'El menú de compartir no está disponible. Copia el texto o descarga el archivo.',true);
+}
+async function qAvisoCopyText(report){
+ if(qAvisoExport!==report||report.phase!=='ready')return;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(report.text);
+  qAvisoExportFeedback(report,'Avisos copiados. Puedes pegarlos en WhatsApp o correo.');return;}}catch(e){}
+ qAvisoExportFeedback(report,'Selecciona y copia el texto para compartirlo.',true);
+}
+function qAvisoDownload(report,kind){
+ if(qAvisoExport!==report||report.phase!=='ready')return;
+ const ext=kind==='csv'?'csv':'txt',blob=new Blob([kind==='csv'?report.csv:report.text],{type:kind==='csv'?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+ const date=new Date(report.snapshot.lastAt),stamp=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')+'_'+[date.getHours(),date.getMinutes(),date.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
+ let url;
+ try{url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='Riego4G_avisos_caudal_'+stamp+'.'+ext;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  qAvisoExportFeedback(report,'Archivo '+ext.toUpperCase()+' preparado. Revisa las descargas o la vista previa del navegador.');
+ }catch(e){if(url)URL.revokeObjectURL(url);qAvisoExportFeedback(report,'No se pudo preparar la descarga. Prueba a copiar el texto.',true);}
+}
+function qAvisoExportPanel(p,busy){
+ const share=button('Compartir avisos',qAvisoStartExport,'primary wide');
+ share.disabled=!!busy||qAvisoExportLoading();p.append(share);
+ if(!qAvisoExport)return;
+ const box=el('div',undefined,'hist-export');
+ if(qAvisoExportLoading()){
+  const x=qAvisoExport;
+  box.append(el('strong',x.total===null?'Preparando copia completa…':'Recuperando '+x.loaded+' de '+x.total+' eventos'),
+   el('small','Espera a que termine la consulta de todos los avisos.'),button('Cancelar preparación',qAvisoCancelExport,'wide'));
+ }else if(qAvisoExport.phase==='error'){
+  box.append(el('p',qAvisoExport.message+' No se ha generado ningún informe parcial.','notice'));
+ }else if(qAvisoExport.phase==='ready'){
+  const r=qAvisoExport,s=r.snapshot;
+  box.append(el('strong','Copia completa · '+s.count+(s.count===1?' evento':' eventos')),
+   el('small','Consultada a las '+histReportTime(s.lastAt)+'. Se comparte esta copia, no los datos en directo.'));
+  if(qAvisoStale||qAvisoCache&&(qAvisoCache.latest!==s.latest||qAvisoCache.count!==s.count))
+   box.append(el('small','Puede haber cambios posteriores. Prepara otra copia para actualizarla.'));
+  const actions=el('div',undefined,'hist-export-actions');
+  actions.append(button('Enviar texto',()=>qAvisoShareText(r),'primary'),button('Copiar texto',()=>qAvisoCopyText(r)),
+   button('Descargar TXT',()=>qAvisoDownload(r,'txt')),button('Descargar CSV',()=>qAvisoDownload(r,'csv')));
+  box.append(actions);
+  if(r.message)box.append(el('p',r.message,'notice'));
+  if(r.showText){const a=el('textarea');a.id='qAvisoExportText';a.readOnly=true;a.value=r.text;a.rows=8;a.setAttribute('aria-label','Historial completo de avisos para copiar');box.append(a);}
+ }
+ p.append(box);
+}
+
+
+// R2.7: ajustes reales de caudal por sector, únicamente avisos.
+const qCfgActions=['CONFIG_AVISOS_CAUDAL','AJUSTAR_AVISOS_CAUDAL'];
+const qCfgReasons={OK:'Ajustes actuales de la LilyGO',CODIGO:'Código ARMAR AVISOS CAUDAL incorrecto o caducado.',CADUCADO:'Orden fuera de plazo.',ESTADO:'Ajuste bloqueado: revisa batería, RTC, conexión y salidas.',NVS:'Memoria de configuración no disponible; no se confirma la vigilancia.',FORMATO:'Ajustes no válidos.'};
+let qCfgView=null,qCfgSector=0,qCfgData=null,qCfgAt=0,qCfgExpected=null;
+function qCfgAlive(){return qCfgView?.isConnected&&!$('overlay').hidden;}
+function decodeQCfg(payload,id){
+ if(payload.length>320)return null;
+ const a=payload.split('|');
+ if(a.length!==8||a[0]!=='R4G18C'||a[1]!==id||!Object.hasOwn(qCfgReasons,a[2])||!['0','1'].includes(a[3]))return null;
+ const liters=a[4]==='-'?null:Number(a[4]);
+ if(a[4]!=='-'&&(!/^\d+\.\d{6}$/.test(a[4])||!(liters>0&&liters<=1000000)))return null;
+ const rows=[];
+ for(const raw of a.slice(5)){
+  if(raw==='-'){rows.push(null);continue;}
+  if(!/^\d{1,7}(,\d{1,7}){5}$/.test(raw))return null;
+  const [enabled,min,max,wait,confirm,timeout]=raw.split(',').map(Number);
+  if(enabled>1||min>=max||max>1000000||wait>3600||confirm<1||confirm>3600||timeout<5||timeout>86400)return null;
+  rows.push({enabled,min,max,wait,confirm,timeout});
+ }
+ if(rows.some(r=>r===null)&&(!rows.every(r=>r===null)||a[2]==='OK'||a[3]!=='0'))return null;
+ if(a[2]==='NVS'&&!rows.every(r=>r===null))return null;
+ return {result:a[2],editable:a[3]==='1',liters,rows};
+}
+
+function qCfgStop(){return button('PARAR RIEGO',()=>request('CERRAR'),'danger wide');}
+function qCfgMessage(msg,refresh=true){
+ qCfgData=null;qCfgExpected=null;
+ if(qCfgAlive()){
+  qCfgView.replaceChildren(el('p',msg,'notice'),qCfgStop());
+  if(refresh)qCfgView.append(button('Actualizar',()=>openQCfg(qCfgSector),'primary wide'));
+ }
+}
+function qCfgSend(action,arg=''){
+ if(!fresh()||!subscribed||!client?.connected||pending&&pending.action!=='ESTADO')return false;
+ const id=uid();pending={id,action,at:Date.now(),arg};
+ client.publish(base+'/cmd',action+':'+id+(arg?':'+arg:''),{qos:0,retain:false},err=>{
+  if(err&&pending?.id===id){pending=null;qCfgMessage('Envío sin confirmar. Actualiza antes de repetir.');}
+ });
+ return true;
+}
+function openQCfg(i){
+ if(!Number.isInteger(i)||i<0||i>2)return;
+ qCfgSector=i;qCfgView=el('div',undefined,'content');
+ panel('Avisos de caudal · Sector '+(i+1),qCfgView);
+ qCfgMessage('Consultando ajustes guardados…',false);
+ if(!qCfgSend('CONFIG_AVISOS_CAUDAL'))qCfgMessage('Sin conexión reciente o hay una orden pendiente.');
+}
+function qCfgField(p,label,node){const l=el('label',label,'formlabel');const id='qCfg'+label.replace(/[^a-zA-Z0-9]/g,'');node.id=id;l.setAttribute('for',id);p.append(l,node);}
+function showQCfg(data,action){
+ if(!qCfgAlive())return;
+ const i=qCfgSector,p=qCfgView,r=data.rows[i];
+ let msg=qCfgReasons[data.result];
+ if(action==='AJUSTAR_AVISOS_CAUDAL'&&data.result==='OK'){
+  const e=qCfgExpected;
+  msg=e&&e.sector===i&&r&&['enabled','min','max','wait','confirm','timeout'].every(k=>r[k]===e[k])?
+    'Configuración guardada y confirmada por la LilyGO.':'Respuesta no coincide con lo solicitado. Actualiza antes de repetir.';
+ }
+ qCfgExpected=null;qCfgData=data;qCfgAt=Date.now();
+ p.replaceChildren(el('p',msg,'notice'),qCfgStop());
+ if(!r){p.append(button('Actualizar',()=>openQCfg(i),'primary wide'));return;}
+ const editable=data.editable&&fresh()&&actual.states.every(v=>v==='closed');
+ const mode=el('select');for(const [v,label] of [['1','Activada'],['0','Desactivada']]){const o=el('option',label);o.value=v;mode.append(o);}
+ mode.value=String(r.enabled);mode.disabled=!editable;
+ qCfgField(p,'Vigilancia de caudal',mode);
+ const fields=el('div',undefined,'pres-cfg-fields');
+ function number(label,value,max,step,min,inputMode){
+  const n=el('input');n.type='text';n.inputMode=inputMode;n.value=String(value).replace('.',',');n.maxLength=inputMode==='decimal'?8:5;n.autocomplete='off';n.disabled=!editable;qCfgField(fields,label,n);return n;
+ }
+ const low=number('Caudal mínimo (m³/h)',r.min/100,10000,.01,0,'decimal');
+ const high=number('Caudal máximo (m³/h)',r.max/100,10000,.01,0,'decimal');
+ const wait=number('Tiempo de llenado (s)',r.wait,3600,1,0,'numeric');
+ fields.append(el('small','Espera tras la apertura ordenada, antes de evaluar el caudal.','pressure-detail'));
+ const confirm=number('Confirmación (s)',r.confirm,3600,1,1,'numeric');
+ const timeout=number('Aviso sin pulso (s)',r.timeout,86400,1,5,'numeric');
+ fields.append(el('small','Se necesitan estimaciones consecutivas de pulsos nuevos; no basta con repetir una lectura antigua.','pressure-detail'));
+ const warn=el('small','','notice');fields.append(warn);
+ const showWarning=()=>{const min=Number(low.value.trim().replace(',','.')),t=Number(timeout.value);
+ const period=data.liters>0&&min>0?3.6*data.liters/min:null;
+ warn.textContent=period===null?'':'Intervalo esperado al caudal mínimo: '+histNum(period,2)+' s. '+(t<=period?'ATENCIÓN: la espera sin pulso es demasiado corta.':'Deja margen suficiente para la llegada de pulsos.');
+ warn.hidden=period===null;};low.oninput=timeout.oninput=showWarning;showWarning();
+ p.append(fields);fields.hidden=mode.value==='0';mode.onchange=()=>{fields.hidden=mode.value==='0';};
+ p.append(el('small','Solo avisos; no ordenan el cierre de válvulas.','pressure-detail'));
+ if(!editable){p.append(el('p','Se puede consultar, pero no guardar en el estado actual. Detén el riego y actualiza.','notice'),button('Actualizar',()=>openQCfg(i),'primary wide'));return;}
+ const c=el('input');c.type='text';c.inputMode='numeric';c.maxLength=8;c.autocomplete='off';c.placeholder='8 cifras del monitor serie';c.value='';c.spellcheck=false;
+ p.append(el('small','Para guardar, escribe ARMAR AVISOS CAUDAL en el monitor serie (120 s).','pressure-detail'));
+ qCfgField(p,'Código de un solo uso',c);
+ const err=el('p','','notice');err.hidden=true;p.append(err);
+ const submit=button('Guardar configuración',()=>{
+  const dec=n=>{const s=n.value.trim().replace(',','.');return /^\d{1,5}(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):NaN;};
+  const int=n=>/^\d{1,5}$/.test(n.value.trim())?Number(n.value):NaN;
+  const en=Number(mode.value);
+  const x={sector:i,enabled:en,min:en?dec(low):r.min,max:en?dec(high):r.max,wait:en?int(wait):r.wait,confirm:en?int(confirm):r.confirm,timeout:en?int(timeout):r.timeout};
+  if(![0,1].includes(x.enabled)||!Number.isInteger(x.min)||!Number.isInteger(x.max)||x.min<0||x.min>=x.max||x.max>1000000||!Number.isInteger(x.wait)||x.wait<0||x.wait>3600||!Number.isInteger(x.confirm)||x.confirm<1||x.confirm>3600||!Number.isInteger(x.timeout)||x.timeout<5||x.timeout>86400){
+   err.hidden=false;err.textContent='Revisa los límites: 0 ≤ mínimo < máximo ≤ 10000 m³/h; llenado 0–3600 s; confirmación 1–3600 s; sin pulso 5–86400 s.';return;
+  }
+  if(!/^\d{8}$/.test(c.value.trim())){err.hidden=false;err.textContent='Introduce el código de ocho cifras de ARMAR AVISOS CAUDAL.';return;}
+  if(!fresh()||!actual.states.every(v=>v==='closed')||Date.now()-qCfgAt>120000||qCfgData!==data){err.hidden=false;err.textContent='Estado o consulta no reciente. Actualiza antes de guardar.';return;}
+  const arg=c.value.trim()+':'+[i+1,x.enabled,x.min,x.max,x.wait,x.confirm,x.timeout].join(',');
+  // Set pending state before publish; never retry a write automatically.
+  if(pending&&pending.action!=='ESTADO'){err.hidden=false;err.textContent='Hay otra orden pendiente.';return;}
+  qCfgExpected=x;qCfgData=null;p.replaceChildren(el('p','Guardando; esperando confirmación de la LilyGO…','notice'),qCfgStop());
+  if(!qCfgSend('AJUSTAR_AVISOS_CAUDAL',arg))qCfgMessage('No se pudo enviar. Actualiza antes de repetir.');
+ },'primary wide');
+ p.append(submit,button('Actualizar',()=>openQCfg(i),'wide'));
+}
+
+function openSectorSettings(i){
+ if(!Number.isInteger(i)||i<0||i>2)return;
+ const p=el('div',undefined,'content');
+ p.append(button('Avisos de presión',()=>openPresCfg(i),'primary wide'),button('Avisos de caudal',()=>openQCfg(i),'primary wide'),
+ button('PARAR RIEGO',()=>{close();request('CERRAR')},'danger wide'));
+ panel('Configurar sector '+(i+1),p);
+}
+
+// Preferencias de presentación por navegador. No modifican sensores, alarmas ni firmware.
+let vistaSensores={caudal:true,presion:true};
+try{const v=JSON.parse(localStorage.getItem('r4g_vista_sensores')||'null');if(v&&typeof v.caudal==='boolean'&&typeof v.presion==='boolean')vistaSensores=v;}catch{}
+function vistaSensoresMenu(){
+ const p=el('div',undefined,'content');
+ p.append(el('p','Elige qué lecturas mostrar en la pantalla principal. No cambia la configuración ni la vigilancia del programador.'));
+ for(const [key,name] of [['caudal','Caudal y totalizador'],['presion','Presión']]){
+  const row=el('div',undefined,'view-switch'),b=button(vistaSensores[key]?'Visible':'Oculto',()=>{
+   vistaSensores[key]=!vistaSensores[key];
+   try{localStorage.setItem('r4g_vista_sensores',JSON.stringify(vistaSensores));}catch{}
+   b.textContent=vistaSensores[key]?'Visible':'Oculto';b.setAttribute('aria-pressed',String(vistaSensores[key]));render();
+  },'primary');
+  b.setAttribute('aria-pressed',String(vistaSensores[key]));b.setAttribute('aria-label','Mostrar '+name);row.append(el('strong',name),b);p.append(row);
+ }
+ p.append(button('Volver',()=>{$('individual').onclick()},'wide'));panel('Lecturas visibles',p);
+}
+
+function start(){if(client||!window.mqtt)return;libReadyAt=elapsedClock();connectionPhase='Conectando MQTT…';message='Conectando con el servidor MQTT…';render();client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'r4gweb_'+uid(),clean:true,reconnectPeriod:3000,connectTimeout:10000,queueQoSZero:false,protocolVersion:4});client.on('connect',()=>{connectionPhase='Suscribiendo MQTT…';message='Preparando consulta de la LilyGO…';render();client.subscribe(base+'/state',{qos:0},(err,granted)=>{subscribed=!err&&granted?.[0]?.qos!==128;subAt=subscribed?elapsedClock():0;connectionPhase=subscribed?'Consultando LilyGO…':'Error de suscripción';message=subscribed?'Esperando respuesta de la LilyGO.':'Error en suscripción MQTT.';render();if(subscribed)request('ESTADO')})});client.on('close',()=>{const wasStop=pending?.action==='CERRAR',historyWasOpen=histAlive(),avisosWereOpen=avisoAlive();const qWasOpen=qAvisoAlive(),qCfgWasOpen=qCfgAlive(),presWasOpen=presCfgAlive();if(qCfgWasOpen)qCfgMessage('Conexión perdida. Actualiza al reconectar; no se confirma ninguna escritura pendiente.');if(!historyWasOpen&&!avisosWereOpen&&!presWasOpen&&!qWasOpen&&!qCfgWasOpen)close();if(presWasOpen)presCfgMessage('Conexión perdida. Actualiza los ajustes al reconectar; no se confirma ninguna escritura pendiente.');subscribed=false;pending=null;last=0;needFreshRead=true;connectionPhase='Reconectando MQTT…';if(historyWasOpen)histDisconnected();if(qWasOpen)qAvisoNotice('Conexión perdida. Pulsa Actualizar al reconectar.');if(avisosWereOpen)avisoNotice('Conexión perdida. Pulsa Actualizar al reconectar.');if(wasStop)setStop('failed','Parada sin confirmar: conexión perdida. Usa PARAR RIEGO en el monitor serie.');message='Conexión perdida. El cierre temporizado sigue en la LilyGO si tiene alimentación.';render()});client.on('error',()=>{if(!client?.connected){connectionPhase='Error de conexión MQTT';last=0;needFreshRead=true;}message='Error de comunicación MQTT.';render()});client.on('message',(topic,payload,packet)=>{if(topic!==base+'/state'||packet.retain||!pending||Date.now()-pending.at>12000)return;if(qCfgActions.includes(pending.action)){const data=decodeQCfg(payload.toString(),pending.id);if(!data)return;const action=pending.action;pending=null;showQCfg(data,action);return;}if(pending.action===qAvisoAction){const cursor=Number(pending.arg),data=decodeQAvisos(payload.toString(),pending.id,cursor);if(!data)return;pending=null;acceptQAvisos(data,cursor);return;}if(presCfgActions.includes(pending.action)){const data=decodePresCfg(payload.toString(),pending.id);if(!data)return;const action=pending.action;pending=null;showPresCfg(data,action);return;}if(pending.action===avisoAction){const cursor=Number(pending.arg),data=decodeAvisos(payload.toString(),pending.id,cursor);if(!data)return;pending=null;acceptAvisos(data,cursor);return;}if(pending.action===histAction){const cursor=Number(pending.arg),data=decodeHistory(payload.toString(),pending.id,cursor);if(!data)return;pending=null;acceptHistory(data,cursor);return;}if(flowConfigActions.includes(pending.action)){const data=decodeFlowConfig(payload.toString(),pending.id);if(!data)return;const action=pending.action;pending=null;showFlowConfig(data,action);return;}if(progActions.includes(pending.action)){const data=decodePrograms(payload.toString(),pending.id);if(!data)return;const action=pending.action;pending=null;showPrograms(data,action);return;}const next=decodeR9(payload.toString(),pending.id);if(!next||(['ESTADO','ABRIR_VOLUMEN'].includes(pending.action)&&!next.volume))return;let action=pending.action, requestedSector=Number(pending.arg.split(':')[0]);pending=null;const old=actual;const wasFresh=fresh();actual=next;for(let i=0;i<4;i++){const state=actual.states[i];if(wasFresh&&old?.states[i]!==state&&state!=='unknown')animateValve.set('p01_'+i,state==='open'?'turn-open':'turn-closed');}last=Date.now();connectionPhase='Sin respuesta reciente';if(action==='ESTADO'){needFreshRead=false;markFirstReply();if(next.result!=='ERROR_MCP')recordSample(next);}if(action==='CERRAR'){if(actual.result==='OK'&&actual.states.every(v=>v==='closed'))setStop('confirmed','Parada confirmada por LilyGO a las '+new Date(last).toLocaleTimeString('es-ES')+'. Cierre ordenado de L1–L4; posición física no medida.');else setStop('failed','Parada no confirmada; revisa el monitor serie y usa PARAR RIEGO.');}if(actual.result==='ERROR_MCP'){message='Fallo de salidas: estado desconocido. Revisa el banco.';eventMessage='Fallo de salidas; no se confirma la maniobra.';}else if(['ABRIR_SECTOR','ABRIR_VOLUMEN','CERRAR_SECTOR'].includes(action)){message=actual.result==='OK'?'LilyGO responde.':'Maniobra bloqueada. Revisa ARMAR y monitor serie.';if(actual.result==='OK'){eventMessage=action==='ABRIR_VOLUMEN'?'Riego por volumen L'+requestedSector+' iniciado.':action==='ABRIR_SECTOR'?'Sector '+requestedSector+' iniciado. '+(actual.states[3]==='open'?'Maestra abierta.':'Maestra cerrada por ahora.'):'Sector '+requestedSector+' cerrado por orden manual. Maestra cerrada.';}else eventMessage='Sector '+requestedSector+': maniobra bloqueada.';}else if(action==='CERRAR'){if(actual.result==='OK'&&actual.states.every(v=>v==='closed'))eventMessage='Riego parado. Todas las salidas cerradas por orden general.';message='LilyGO responde.';}else {message='LilyGO responde.';if(old?.manual&&actual.manual===0&&actual.states.every(v=>v==='closed'))eventMessage='Sector '+old.manual+' finalizado. Maestra cerrada.';else if(actual.manual&&actual.states[3]==='open'&&old?.states[3]!=='open')eventMessage='Sector '+actual.manual+' activo. Maestra abierta.';else if(actual.manual&&actual.states[3]==='closed'&&old?.states[3]==='open')eventMessage='Sector '+actual.manual+': maestra cerrada; cierre del sector pendiente.';}render();histOnState(old,next);histPump();avisoPump();qAvisoPump()});}
+$('stopRiego').onclick=()=>request('CERRAR');render();startWhenReady();document.addEventListener?.('visibilitychange',()=>{if(document.hidden){persistSample(true);last=0;needFreshRead=true;if(pending?.action==='ESTADO')pending=null;render();}else resumeReads();});window.addEventListener?.('pageshow',e=>{if(e.persisted)resumeReads();});setInterval(()=>{if(lastFresh!==fresh())render();updateTimeR212();if(pending&&Date.now()-pending.at>12000){const wasQAvisos=pending.action===qAvisoAction,wasQCfg=qCfgActions.includes(pending.action),wasAvisos=pending.action===avisoAction,wasHist=pending.action===histAction,wasPres=presCfgActions.includes(pending.action),wasFlow=flowConfigActions.includes(pending.action),wasProg=progActions.includes(pending.action),wasStop=pending.action==='CERRAR',wasAction=pending.action!=='ESTADO'&&!wasHist&&!wasAvisos&&!wasQAvisos;pending=null;if(wasQAvisos)qAvisoNotice('No se recibió la consulta de avisos de caudal. Requiere R18B. Pulsa Actualizar.');if(wasQCfg)qCfgMessage('Sin confirmación. Requiere R18B; actualiza antes de repetir.');if(wasAvisos)avisoNotice('No se recibió la consulta de avisos. Requiere R17B. Pulsa Actualizar.');if(wasHist)histQueryFailed('No se recibió el historial.');if(wasPres)presCfgMessage('Sin confirmación. Requiere R17C; actualiza antes de repetir.');if(wasFlow)flowMessage('Sin confirmación. Consulta la configuración antes de repetir.');if(wasProg){progData=null;showProgMessage('Sin confirmación. Consulta los programas antes de repetir.');}if(wasAction)last=0;if(wasStop)setStop('failed','Parada sin confirmar. Usa PARAR RIEGO en el monitor serie.');else if(!wasHist&&!wasAvisos&&!wasQAvisos)message=wasAction?'Maniobra sin confirmar; consulta estado antes de repetir.':'Sin respuesta a la consulta. Consultando estado.';render()}histPump();avisoPump();qAvisoPump();if(document.hidden!==true&&subscribed&&!pending&&(needFreshRead||Date.now()-last>2500))request('ESTADO');},500);
+
+</script></body></html>
